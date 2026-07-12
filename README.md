@@ -1,159 +1,311 @@
-# transitops-platform
-# TransitOps - Frontend
+# 🚍 TransitOps - Smart Transport Operations Platform
 
-A Smart Transport Operations Platform frontend developed using **HTML, CSS, and JavaScript**. This application allows fleet managers to manage vehicles, drivers, trips, maintenance, fuel expenses, and reports through a user-friendly dashboard.
+A web-based Transport Management System developed using HTML, CSS, JavaScript, Node.js, Express.js, and MongoDB.
+
+The system helps transport companies efficiently manage vehicles, drivers, trips, maintenance, fuel expenses, and reports through an easy-to-use dashboard.
 
 ---
 
-## Features
+# 📌 Project Overview
 
-- User Login
-- Dashboard
+TransitOps is designed to simplify fleet management by providing a centralized platform to monitor transport operations.
+
+The system includes:
+
 - Vehicle Management
 - Driver Management
 - Trip Management
 - Maintenance Management
 - Fuel & Expense Management
-- Reports & Analytics
-- JWT Authentication
-- Responsive UI
-- REST API Integration
+- Dashboard Analytics
+- Reports
+- User Authentication
 
 ---
 
-## Technologies Used
+# ✨ Features
+
+## Authentication
+
+- User Login
+- JWT Authentication
+- Secure Logout
+
+## Dashboard
+
+- Total Vehicles
+- Total Drivers
+- Running Trips
+- Revenue
+- Expense Summary
+- Recent Trips
+
+## Vehicle Management
+
+- Add Vehicle
+- Update Vehicle
+- Delete Vehicle
+- Search Vehicles
+- Filter by Status
+
+## Driver Management
+
+- Add Driver
+- Edit Driver
+- Delete Driver
+- Driver Availability
+
+## Trip Management
+
+- Create Trip
+- Assign Driver
+- Assign Vehicle
+- Update Trip Status
+- Delete Trip
+
+## Maintenance
+
+- Service Records
+- Vehicle Maintenance History
+- Maintenance Cost Tracking
+
+## Fuel Management
+
+- Fuel Entry
+- Fuel Cost
+- Other Expenses
+- Total Expense Calculation
+
+## Reports
+
+- Revenue Report
+- Expense Report
+- Vehicle Statistics
+- Monthly Fuel Expenses
+- Download CSV Report
+
+---
+
+# 🛠 Technologies Used
+
+## Frontend
 
 - HTML5
 - CSS3
 - JavaScript (ES6)
 - Fetch API
 - Chart.js
-- Local Storage (JWT Authentication)
+
+## Backend
+
+- Node.js
+- Express.js
+- JWT
+- bcrypt
+
+## Database
+
+- MongoDB
+- Mongoose
 
 ---
 
-## Project Structure
+# 📁 Project Structure
 
 ```
-TransitOps-Frontend/
+TransitOps/
+
 │
-├── assets/
-│   ├── images/
-│   └── icons/
+
+├── frontend/
+
+│   ├── css/
+
+│   ├── js/
+
+│   ├── assets/
+
+│   ├── login.html
+
+│   ├── dashboard.html
+
+│   ├── vehicles.html
+
+│   ├── drivers.html
+
+│   ├── trips.html
+
+│   ├── maintenance.html
+
+│   ├── fuel.html
+
+│   ├── reports.html
+
+│   └── settings.html
+
 │
-├── css/
-│   ├── style.css
-│   ├── login.css
-│   ├── dashboard.css
-│   ├── vehicle.css
-│   ├── driver.css
-│   ├── trips.css
-│   ├── maintenance.css
-│   ├── fuel.css
-│   ├── reports.css
-│   └── responsive.css
+
+├── backend/
+
+│   ├── controllers/
+
+│   ├── middleware/
+
+│   ├── models/
+
+│   ├── routes/
+
+│   ├── config/
+
+│   ├── utils/
+
+│   ├── app.js
+
+│   └── server.js
+
 │
-├── js/
-│   ├── api.js
-│   ├── utils.js
-│   ├── auth.js
-│   ├── dashboard.js
-│   ├── vehicles.js
-│   ├── drivers.js
-│   ├── trips.js
-│   ├── maintenance.js
-│   ├── fuel.js
-│   └── reports.js
-│
-├── login.html
-├── dashboard.html
-├── vehicles.html
-├── drivers.html
-├── trips.html
-├── maintenance.html
-├── fuel.html
-├── reports.html
-├── settings.html
-│
-└── README.md
+
+├── README.md
+
+└── package.json
 ```
 
 ---
 
-## API Base URL
+# 🚀 Installation
 
-```
-http://localhost:5000/api
+## Clone Repository
+
+```bash
+git clone https://github.com/your-username/TransitOps.git
 ```
 
 ---
 
-## API Endpoints
+## Frontend
 
-### Authentication
+Open the frontend folder.
+
+Run using Live Server.
+
+---
+
+## Backend
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Start server
+
+```bash
+npm start
+```
+
+or
+
+```bash
+npm run dev
+```
+
+---
+
+# Database
+
+Start MongoDB
+
+```
+mongodb://localhost:27017/transitops
+```
+
+or use MongoDB Atlas.
+
+---
+
+# 🔐 Authentication
+
+The application uses JWT authentication.
+
+Workflow
+
+```
+User Login
+      │
+      ▼
+JWT Generated
+      │
+      ▼
+Stored in Local Storage
+      │
+      ▼
+Sent with Every API Request
+```
+
+---
+
+# REST APIs
+
+## Authentication
 
 ```
 POST /api/auth/login
-POST /api/auth/logout
+POST /api/auth/register
 ```
 
-### Dashboard
+## Dashboard
 
 ```
 GET /api/dashboard
 ```
 
-### Vehicles
+## Vehicles
 
 ```
 GET /api/vehicles
-GET /api/vehicles/:id
 POST /api/vehicles
 PUT /api/vehicles/:id
 DELETE /api/vehicles/:id
 ```
 
-### Drivers
+## Drivers
 
 ```
 GET /api/drivers
-GET /api/drivers/:id
 POST /api/drivers
 PUT /api/drivers/:id
 DELETE /api/drivers/:id
 ```
 
-### Trips
+## Trips
 
 ```
 GET /api/trips
-GET /api/trips/:id
 POST /api/trips
 PUT /api/trips/:id
 DELETE /api/trips/:id
 ```
 
-### Maintenance
+## Maintenance
 
 ```
 GET /api/maintenance
-GET /api/maintenance/:id
 POST /api/maintenance
 PUT /api/maintenance/:id
 DELETE /api/maintenance/:id
 ```
 
-### Fuel
+## Fuel
 
 ```
 GET /api/fuel
-GET /api/fuel/:id
 POST /api/fuel
 PUT /api/fuel/:id
 DELETE /api/fuel/:id
 ```
 
-### Reports
+## Reports
 
 ```
 GET /api/reports
@@ -162,108 +314,60 @@ GET /api/reports/export
 
 ---
 
-## How to Run
+# Team Members
 
-### Step 1
-
-Clone the repository
-
-```
-git clone https://github.com/your-username/transitops.git
-```
-
-### Step 2
-
-Open the project folder
-
-### Step 3
-
-Start the backend server.
-
-Example:
-
-```
-http://localhost:5000
-```
-
-### Step 4
-
-Open **login.html** in your browser.
-
-Or run the project using **Live Server** in VS Code.
+| Member | Responsibility |
+|----------|----------------|
+| Member 1 | HTML & CSS (UI Design) |
+| Member 2 | Backend (Node.js, Express.js, APIs, JWT) |
+| Member 3 | Database (MongoDB, Mongoose) |
+| Member 4 | JavaScript, API Integration, DOM Manipulation, Charts |
 
 ---
 
-## Authentication
+# Future Enhancements
 
-The application uses **JWT Authentication**.
-
-After successful login:
-
-- JWT Token is stored in Local Storage.
-- Every API request sends the token in the Authorization header.
-
-Example
-
-```
-Authorization: Bearer YOUR_JWT_TOKEN
-```
-
----
-
-## Main Modules
-
-- Login
-- Dashboard
-- Vehicles
-- Drivers
-- Trips
-- Maintenance
-- Fuel
-- Reports
-
----
-
-## Team
-
-### Member 1
-
-Frontend UI (HTML & CSS)
-
-### Member 2
-
-Backend (Node.js + Express.js)
-
-### Member 3
-
-Database (MongoDB)
-
-### Member 4
-
-Frontend JavaScript & API Integration
-
-- Fetch API
-- DOM Manipulation
-- Form Validation
-- JWT Authentication
-- Dynamic Tables
-- Chart.js
-- Testing
-
----
-
-## Future Improvements
-
-- Dark Mode
-- Real-time Notifications
-- PDF Report Export
-- Excel Export
-- Vehicle Tracking
+- Live GPS Tracking
 - Google Maps Integration
-- Responsive Mobile Dashboard
+- Email Notifications
+- SMS Notifications
+- Driver Mobile App
+- Fuel Prediction
+- AI-Based Route Optimization
+- PDF Report Generation
+- Dark Mode
+- Role-Based Dashboard
 
 ---
 
-## Author
+# Learning Outcomes
 
-TransitOps Development Team
+This project demonstrates practical knowledge of:
+
+- Frontend Development
+- Backend Development
+- REST APIs
+- JWT Authentication
+- MongoDB
+- CRUD Operations
+- DOM Manipulation
+- Fetch API
+- Chart.js
+- Team Collaboration
+- Git & GitHub
+
+---
+
+# License
+
+This project is developed for educational purposes as part of a college academic project.
+
+---
+
+# Developed By
+
+**Team TransitOps**
+
+Department of Information Technology
+
+2026
