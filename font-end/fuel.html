@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fuel & Expense Management</title>
+
+<link rel="stylesheet" href="css/fuel.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Fuel & Expense Management</h1>
+
+<button onclick="openForm()">
+
+Add Fuel Record
+
+</button>
+
+<div id="fuelForm" class="form" style="display:none">
+
+<h2 id="formTitle">
+
+Add Fuel Record
+
+</h2>
+
+<select id="vehicle">
+
+</select>
+
+<input
+type="number"
+id="liters"
+placeholder="Fuel (Liters)">
+
+<input
+type="number"
+id="price"
+placeholder="Price Per Liter">
+
+<input
+type="number"
+id="otherExpense"
+placeholder="Other Expense">
+
+<input
+type="date"
+id="date">
+
+<button onclick="saveFuel()">
+
+Save
+
+</button>
+
+<button onclick="closeForm()">
+
+Cancel
+
+</button>
+
+</div>
+
+<h2>Total Expense :
+₹<span id="totalExpense">0</span>
+
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>No.</th>
+
+<th>Vehicle</th>
+
+<th>Liters</th>
+
+<th>Price/Liter</th>
+
+<th>Fuel Cost</th>
+
+<th>Other Expense</th>
+
+<th>Total</th>
+
+<th>Date</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="fuelTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/fuel.js"></script>
+
+</body>
+
+</html>

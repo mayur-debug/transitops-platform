@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>TransitOps Dashboard</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <h2>TransitOps</h2>
+
+        <ul>
+
+            <li class="active">Dashboard</li>
+
+            <li><a href="vehicles.html">Vehicles</a></li>
+
+            <li><a href="drivers.html">Drivers</a></li>
+
+            <li><a href="trips.html">Trips</a></li>
+
+            <li><a href="maintenance.html">Maintenance</a></li>
+
+            <li><a href="fuel.html">Fuel</a></li>
+
+            <li><a href="reports.html">Reports</a></li>
+
+            <li onclick="logout()">Logout</li>
+
+        </ul>
+
+    </aside>
+
+    <main class="content">
+
+        <header>
+
+            <h1>Dashboard</h1>
+
+            <div>
+
+                Welcome,
+
+                <span id="username"></span>
+
+            </div>
+
+        </header>
+
+        <section class="cards">
+
+            <div class="card">
+
+                <h3>Total Vehicles</h3>
+
+                <h1 id="vehicleCount">0</h1>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Total Drivers</h3>
+
+                <h1 id="driverCount">0</h1>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Running Trips</h3>
+
+                <h1 id="tripCount">0</h1>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Revenue</h3>
+
+                <h1 id="revenue">$0</h1>
+
+            </div>
+
+        </section>
+
+        <section class="table-section">
+
+            <h2>Recent Trips</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Trip ID</th>
+
+                        <th>Driver</th>
+
+                        <th>Vehicle</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="tripTable">
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

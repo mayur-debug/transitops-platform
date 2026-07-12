@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vehicle Management</title>
+
+<link rel="stylesheet" href="css/vehicle.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Vehicle Management</h1>
+
+<div class="toolbar">
+
+<input
+type="text"
+id="search"
+placeholder="Search Vehicle Number">
+
+<select id="filter">
+
+<option value="">All Status</option>
+
+<option value="Available">Available</option>
+
+<option value="Running">Running</option>
+
+<option value="Maintenance">Maintenance</option>
+
+</select>
+
+<button onclick="searchVehicle()">
+
+Search
+
+</button>
+
+<button onclick="openAddForm()">
+
+Add Vehicle
+
+</button>
+
+</div>
+
+<div id="formContainer" style="display:none">
+
+<h2 id="formTitle">
+
+Add Vehicle
+
+</h2>
+
+<input id="number" placeholder="Vehicle Number">
+
+<input id="type" placeholder="Vehicle Type">
+
+<input id="capacity" placeholder="Capacity">
+
+<select id="status">
+
+<option>Available</option>
+
+<option>Running</option>
+
+<option>Maintenance</option>
+
+</select>
+
+<button onclick="saveVehicle()">
+
+Save
+
+</button>
+
+<button onclick="closeForm()">
+
+Cancel
+
+</button>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>No.</th>
+
+<th>Number</th>
+
+<th>Type</th>
+
+<th>Capacity</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="vehicleTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/vehicles.js"></script>
+
+</body>
+
+</html>

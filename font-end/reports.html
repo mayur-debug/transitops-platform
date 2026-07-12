@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<title>Reports</title>
+
+<link rel="stylesheet" href="css/reports.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Reports & Analytics</h1>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Total Revenue</h3>
+
+<h2 id="revenue">₹0</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Total Expenses</h3>
+
+<h2 id="expense">₹0</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Total Trips</h3>
+
+<h2 id="trips">0</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Total Vehicles</h3>
+
+<h2 id="vehicles">0</h2>
+
+</div>
+
+</div>
+
+<div class="chart-container">
+
+<canvas id="expenseChart"></canvas>
+
+</div>
+
+<div class="chart-container">
+
+<canvas id="vehicleChart"></canvas>
+
+</div>
+
+<button onclick="downloadCSV()">
+
+Download Report
+
+</button>
+
+</div>
+
+<script src="js/api.js"></script>
+
+<script src="js/reports.js"></script>
+
+</body>
+
+</html>
