@@ -1,0 +1,10 @@
+[12/7/2026, 4:45:05 pm] POST /api/auth/register 400 99ms
+[12/7/2026, 4:45:18 pm] POST /api/auth/register 400 7ms
+[12/7/2026, 4:45:32 pm] POST /api/auth/register 201 274ms
+[12/7/2026, 4:45:44 pm] GET /api/auth/register 404 1ms
+[12/7/2026, 4:47:44 pm] POST /api/auth/login 401 76ms
+[12/7/2026, 4:48:11 pm] POST /api/auth/login 401 80ms
+[12/7/2026, 4:49:00 pm] POST /api/auth/login 401 34ms
+[12/7/2026, 4:49:50 pm] POST /api/auth/register 400 89ms
+[12/7/2026, 4:50:11 pm] POST /api/auth/register 201 261ms
+[12/7/2026, 4:51:09 pm] POST /api/auth/login 401 214ms

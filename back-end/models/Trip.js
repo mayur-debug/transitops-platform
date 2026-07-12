@@ -1,13 +1,109 @@
-import mongoose from 'mongoose'
-const tripSchema = new mongoose.Schema({
-  vehicle: { type: mongoose.Schema.Types.ObjectId, ref: 'Vehicle', required: true },
-  driver: { type: mongoose.Schema.Types.ObjectId, ref: 'Driver', required: true },
-  source: { type: String, required: true },
-  destination: { type: String, required: true },
-  cargoWeight: { type: Number, required: true, min: 0 },
-  distance: { type: Number, required: true, min: 0 },
-  tripStatus: { type: String, enum: ['Draft', 'Dispatched', 'Completed', 'Cancelled'], default: 'Draft' },
-  startTime: { type: Date },
-  endTime: { type: Date }
-}, { timestamps: true })
-export default mongoose.model('Trip', tripSchema)
+const mongoose = require("mongoose");
+
+const tripSchema = new mongoose.Schema(
+
+    {
+
+        vehicle: {
+
+            type: mongoose.Schema.Types.ObjectId,
+
+            ref: "Vehicle",
+
+            required: true
+
+        },
+
+        driver: {
+
+            type: mongoose.Schema.Types.ObjectId,
+
+            ref: "Driver",
+
+            required: true
+
+        },
+
+        source: {
+
+            type: String,
+
+            required: true,
+
+            trim: true
+
+        },
+
+        destination: {
+
+            type: String,
+
+            required: true,
+
+            trim: true
+
+        },
+
+        startDate: {
+
+            type: Date,
+
+            required: true
+
+        },
+
+        endDate: {
+
+            type: Date
+
+        },
+
+        distance: {
+
+            type: Number,
+
+            required: true,
+
+            min: 1
+
+        },
+
+        status: {
+
+            type: String,
+
+            enum: [
+
+                "Pending",
+
+                "Running",
+
+                "Completed",
+
+                "Cancelled"
+
+            ],
+
+            default: "Pending"
+
+        },
+
+        description: {
+
+            type: String,
+
+            default: ""
+
+        }
+
+    },
+
+    {
+
+        timestamps: true
+
+    }
+
+);
+
+module.exports = mongoose.model("Trip", tripSchema);

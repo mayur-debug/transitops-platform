@@ -1,11 +1,113 @@
-import mongoose from 'mongoose'
-const maintenanceSchema = new mongoose.Schema({
-  vehicle: { type: mongoose.Schema.Types.ObjectId, ref: 'Vehicle', required: true },
-  maintenanceType: { type: String, enum: ['Routine Service', 'Repair', 'Tyre Change', 'Oil Change', 'Inspection'], required: true },
-  description: { type: String },
-  cost: { type: Number, required: true, min: 0 },
-  startDate: { type: Date, required: true },
-  endDate: { type: Date },
-  status: { type: String, enum: ['Ongoing', 'Completed'], default: 'Ongoing' }
-}, { timestamps: true })
-export default mongoose.model('Maintenance', maintenanceSchema)
+const mongoose = require("mongoose");
+
+const maintenanceSchema = new mongoose.Schema(
+
+    {
+
+        vehicle: {
+
+            type: mongoose.Schema.Types.ObjectId,
+
+            ref: "Vehicle",
+
+            required: true
+
+        },
+
+        serviceType: {
+
+            type: String,
+
+            required: true,
+
+            enum: [
+
+                "Oil Change",
+
+                "Engine Service",
+
+                "Tyre Change",
+
+                "Brake Service",
+
+                "Battery",
+
+                "General Service",
+
+                "Other"
+
+            ]
+
+        },
+
+        garage: {
+
+            type: String,
+
+            required: true,
+
+            trim: true
+
+        },
+
+        serviceDate: {
+
+            type: Date,
+
+            required: true
+
+        },
+
+        nextServiceDate: {
+
+            type: Date
+
+        },
+
+        cost: {
+
+            type: Number,
+
+            required: true,
+
+            min: 0
+
+        },
+
+        status: {
+
+            type: String,
+
+            enum: [
+
+                "Pending",
+
+                "In Progress",
+
+                "Completed"
+
+            ],
+
+            default: "Pending"
+
+        },
+
+        notes: {
+
+            type: String,
+
+            default: ""
+
+        }
+
+    },
+
+    {
+
+        timestamps: true
+
+    }
+
+);
+
+module.exports = mongoose.model("Maintenance", maintenanceSchema);
