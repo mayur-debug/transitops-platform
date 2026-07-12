@@ -28,7 +28,7 @@ Authorization:"Bearer "+token
 
 const data=await response.json();
 
-document.getElementById("vehicleCount").innerHTML=data.totalVehicles;
+document.getElementById("vehicleCount").innerHTML = data.totalVehicles;
 
 document.getElementById("driverCount").innerHTML=data.totalDrivers;
 

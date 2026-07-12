@@ -3,124 +3,215 @@
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
 
-<title>Vehicle Management</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="css/vehicle.css">
+    <title>Vehicle Management</title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/tables.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/modal.css">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 </head>
 
 <body>
 
-<div class="container">
+    <!-- Sidebar -->
 
-<h1>Vehicle Management</h1>
+    <div id="sidebar-container"></div>
 
-<div class="toolbar">
+    <!-- Navbar -->
 
-<input
-type="text"
-id="search"
-placeholder="Search Vehicle Number">
+    <div id="navbar-container"></div>
 
-<select id="filter">
+    <!-- Main Content -->
 
-<option value="">All Status</option>
+    <main class="main-content">
 
-<option value="Available">Available</option>
+        <h1>Vehicle Management</h1>
 
-<option value="Running">Running</option>
+        <!-- ========================= -->
+        <!-- Add Button (PUT HERE) -->
+        <!-- ========================= -->
 
-<option value="Maintenance">Maintenance</option>
+        <button
+            class="btn btn-primary"
+            onclick="openModal('vehicleModal')">
 
-</select>
+            <i class="fa-solid fa-plus"></i>
 
-<button onclick="searchVehicle()">
+            Add Vehicle
 
-Search
+        </button>
 
-</button>
+        <br><br>
 
-<button onclick="openAddForm()">
+        <!-- ========================= -->
+        <!-- Vehicle Table -->
+        <!-- ========================= -->
 
-Add Vehicle
+        <div class="table-container">
 
-</button>
+            <div class="table-header">
+
+                <h2 class="table-title">
+
+                    Vehicle List
+
+                </h2>
+
+            </div>
+
+            <table class="table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>No</th>
+
+                        <th>Vehicle</th>
+
+                        <th>Driver</th>
+
+                        <th>Status</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="vehicleTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =================================== -->
+    <!-- Modal (PUT HERE - AFTER </main>) -->
+    <!-- =================================== -->
+
+    <div class="modal" id="vehicleModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>Add Vehicle</h2>
+
+                <span
+                    class="close-btn"
+                    onclick="closeModal()">
+
+                    &times;
+
+                </span>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>Vehicle Number</label>
+
+                            <input type="text">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>Vehicle Type</label>
+
+                            <select>
+
+                                <option>Bus</option>
+
+                                <option>Truck</option>
+
+                                <option>Van</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group full-width">
+
+                            <label>Description</label>
+
+                            <textarea></textarea>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-outline"
+                    onclick="closeModal()">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    class="btn btn-success">
+
+                    Save
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="loader-overlay" id="loader">
+
+    <div class="loader"></div>
 
 </div>
 
-<div id="formContainer" style="display:none">
 
-<h2 id="formTitle">
 
-Add Vehicle
 
-</h2>
+    <!-- JavaScript -->
 
-<input id="number" placeholder="Vehicle Number">
+    <script src="js/utils.js"></script>
 
-<input id="type" placeholder="Vehicle Type">
+    <script src="js/components.js"></script>
 
-<input id="capacity" placeholder="Capacity">
-
-<select id="status">
-
-<option>Available</option>
-
-<option>Running</option>
-
-<option>Maintenance</option>
-
-</select>
-
-<button onclick="saveVehicle()">
-
-Save
-
-</button>
-
-<button onclick="closeForm()">
-
-Cancel
-
-</button>
-
-</div>
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>No.</th>
-
-<th>Number</th>
-
-<th>Type</th>
-
-<th>Capacity</th>
-
-<th>Status</th>
-
-<th>Action</th>
-
-</tr>
-
-</thead>
-
-<tbody id="vehicleTable">
-
-</tbody>
-
-</table>
-
-</div>
-
-<script src="js/api.js"></script>
-<script src="js/vehicles.js"></script>
+    <script src="js/vehicles.js"></script>
 
 </body>
 

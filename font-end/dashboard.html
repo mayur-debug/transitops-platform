@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+    
 
 <head>
 
@@ -7,6 +8,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>TransitOps Dashboard</title>
+<!-- Google Font -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/dashboard.css">
 
@@ -14,123 +22,107 @@
 
 <body>
 
-<div class="container">
+    <div id="sidebar-container"></div>
 
-    <aside class="sidebar">
+    <div id="navbar-container"></div>
 
-        <h2>TransitOps</h2>
+    <main class="main-content">
 
-        <ul>
+        <h1>Dashboard</h1>
 
-            <li class="active">Dashboard</li>
+        <!-- Dashboard Cards -->
 
-            <li><a href="vehicles.html">Vehicles</a></li>
+        <div class="cards">
 
-            <li><a href="drivers.html">Drivers</a></li>
+            <div class="dashboard-card">
 
-            <li><a href="trips.html">Trips</a></li>
+                <div class="card-content">
 
-            <li><a href="maintenance.html">Maintenance</a></li>
+                    <h4>Total Vehicles</h4>
 
-            <li><a href="fuel.html">Fuel</a></li>
+                    <h2 id="vehicleCount">156</h2>
 
-            <li><a href="reports.html">Reports</a></li>
+                    <p>+12 This Month</p>
 
-            <li onclick="logout()">Logout</li>
+                </div>
 
-        </ul>
+                <div class="card-icon bg-blue">
 
-    </aside>
+                    <i class="fa-solid fa-truck"></i>
 
-    <main class="content">
-
-        <header>
-
-            <h1>Dashboard</h1>
-
-            <div>
-
-                Welcome,
-
-                <span id="username"></span>
+                </div>
 
             </div>
 
-        </header>
+            <div class="dashboard-card">
 
-        <section class="cards">
+                <div class="card-content">
 
-            <div class="card">
+                    <h4>Drivers</h4>
 
-                <h3>Total Vehicles</h3>
+                    <h2 id="driverCount">89</h2>
 
-                <h1 id="vehicleCount">0</h1>
+                    <p>5 Active Today</p>
 
-            </div>
+                </div>
 
-            <div class="card">
+                <div class="card-icon bg-green">
 
-                <h3>Total Drivers</h3>
+                    <i class="fa-solid fa-user"></i>
 
-                <h1 id="driverCount">0</h1>
-
-            </div>
-
-            <div class="card">
-
-                <h3>Running Trips</h3>
-
-                <h1 id="tripCount">0</h1>
+                </div>
 
             </div>
 
-            <div class="card">
+            <div class="dashboard-card">
 
-                <h3>Revenue</h3>
+                <div class="card-content">
 
-                <h1 id="revenue">$0</h1>
+                    <h4>Trips</h4>
+
+                    <h2 id="tripCount">354</h2>
+
+                    <p>18 Running</p>
+
+                </div>
+
+                <div class="card-icon bg-orange">
+
+                    <i class="fa-solid fa-route"></i>
+
+                </div>
 
             </div>
 
-        </section>
+            <div class="dashboard-card">
 
-        <section class="table-section">
+                <div class="card-content">
 
-            <h2>Recent Trips</h2>
+                    <h4>Fuel Cost</h4>
 
-            <table>
+                    <h2 id="fuelCost">₹1.25L</h2>
 
-                <thead>
+                    <p>This Month</p>
 
-                    <tr>
+                </div>
 
-                        <th>Trip ID</th>
+                <div class="card-icon bg-red">
 
-                        <th>Driver</th>
+                    <i class="fa-solid fa-gas-pump"></i>
 
-                        <th>Vehicle</th>
+                </div>
 
-                        <th>Status</th>
+            </div>
 
-                    </tr>
-
-                </thead>
-
-                <tbody id="tripTable">
-
-                </tbody>
-
-            </table>
-
-        </section>
+        </div>
 
     </main>
+    <div class="loader-overlay" id="loader">
+
+    <div class="loader"></div>
 
 </div>
 
-<script src="js/api.js"></script>
-<script src="js/dashboard.js"></script>
 
 </body>
-
 </html>
