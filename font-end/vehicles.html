@@ -8,10 +8,28 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Vehicle Management</title>
+    <title>Vehicle Management | TransitOps</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+<link rel="stylesheet" href="css/animations.css">
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <!-- CSS -->
 
+    <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/sidebar.css">
@@ -20,11 +38,9 @@
     <link rel="stylesheet" href="css/forms.css">
     <link rel="stylesheet" href="css/buttons.css">
     <link rel="stylesheet" href="css/modal.css">
-
-    <!-- Font Awesome -->
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/loader.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages/vehicles.css">
 
 </head>
 
@@ -42,75 +58,169 @@
 
     <main class="main-content">
 
-        <h1>Vehicle Management</h1>
+        <div class="container">
 
-        <!-- ========================= -->
-        <!-- Add Button (PUT HERE) -->
-        <!-- ========================= -->
+            <!-- Page Header -->
 
-        <button
-            class="btn btn-primary"
-            onclick="openModal('vehicleModal')">
+            <div class="flex-between mb-3">
 
-            <i class="fa-solid fa-plus"></i>
+                <div>
 
-            Add Vehicle
+                    <h1 class="page-heading">
 
-        </button>
+                        Vehicle Management
 
-        <br><br>
+                    </h1>
 
-        <!-- ========================= -->
-        <!-- Vehicle Table -->
-        <!-- ========================= -->
+                    <p>
 
-        <div class="table-container">
+                        Manage all vehicles in the transport system.
 
-            <div class="table-header">
+                    </p>
 
-                <h2 class="table-title">
+                </div>
 
-                    Vehicle List
+                <button
+                    class="btn btn-primary"
+                    onclick="openModal('vehicleModal')">
 
-                </h2>
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Vehicle
+
+                </button>
 
             </div>
 
-            <table class="table">
+            <!-- Search & Filter -->
 
-                <thead>
+            <div class="table-header">
 
-                    <tr>
+                <div class="table-search">
 
-                        <th>No</th>
+                    <input
+                        type="text"
+                        id="search"
+                        placeholder="Search Vehicle..."
+                        onkeyup="searchVehicle()">
 
-                        <th>Vehicle</th>
+                    <i class="fa-solid fa-search"></i>
 
-                        <th>Driver</th>
+                </div>
 
-                        <th>Status</th>
+                <select
+                    id="filter"
+                    onchange="searchVehicle()"
+                    style="width:220px;">
 
-                        <th>Action</th>
+                    <option value="">
 
-                    </tr>
+                        All Status
 
-                </thead>
+                    </option>
 
-                <tbody id="vehicleTable">
+                    <option value="Available">
 
-                </tbody>
+                        Available
 
-            </table>
+                    </option>
+
+                    <option value="Running">
+
+                        Running
+
+                    </option>
+
+                    <option value="Maintenance">
+
+                        Maintenance
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Vehicle Table -->
+
+            <div class="table-container">
+
+                <table class="table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>No</th>
+
+                            <th>Vehicle Number</th>
+
+                            <th>Vehicle Type</th>
+
+                            <th>Capacity</th>
+
+                            <th>Status</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="vehicleTable">
+
+                        <!-- Data will come from JavaScript -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+                        <!-- ==========================================
+                 Pagination
+            =========================================== -->
+
+            <div class="pagination">
+
+                <button>
+
+                    <i class="fa-solid fa-angle-left"></i>
+
+                </button>
+
+                <button class="active">
+
+                    1
+
+                </button>
+
+                <button>
+
+                    2
+
+                </button>
+
+                <button>
+
+                    3
+
+                </button>
+
+                <button>
+
+                    <i class="fa-solid fa-angle-right"></i>
+
+                </button>
+
+            </div>
 
         </div>
 
     </main>
 
-
-
-    <!-- =================================== -->
-    <!-- Modal (PUT HERE - AFTER </main>) -->
-    <!-- =================================== -->
+    <!-- ==========================================
+         Add / Edit Vehicle Modal
+    =========================================== -->
 
     <div class="modal" id="vehicleModal">
 
@@ -118,7 +228,11 @@
 
             <div class="modal-header">
 
-                <h2>Add Vehicle</h2>
+                <h2 id="formTitle">
+
+                    Add Vehicle
+
+                </h2>
 
                 <span
                     class="close-btn"
@@ -132,29 +246,111 @@
 
             <div class="modal-body">
 
-                <form>
+                <form id="vehicleForm">
 
                     <div class="form-grid">
 
                         <div class="form-group">
 
-                            <label>Vehicle Number</label>
+                            <label>
 
-                            <input type="text">
+                                Vehicle Number
+
+                            </label>
+
+                            <input
+                                type="text"
+                                id="number"
+                                placeholder="Enter Vehicle Number">
 
                         </div>
 
                         <div class="form-group">
 
-                            <label>Vehicle Type</label>
+                            <label>
 
-                            <select>
+                                Vehicle Type
 
-                                <option>Bus</option>
+                            </label>
 
-                                <option>Truck</option>
+                            <select id="type">
 
-                                <option>Van</option>
+                                <option value="">
+
+                                    Select Type
+
+                                </option>
+
+                                <option>
+
+                                    Bus
+
+                                </option>
+
+                                <option>
+
+                                    Truck
+
+                                </option>
+
+                                <option>
+
+                                    Van
+
+                                </option>
+
+                                <option>
+
+                                    Mini Bus
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Capacity
+
+                            </label>
+
+                            <input
+                                type="number"
+                                id="capacity"
+                                placeholder="Enter Capacity">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Status
+
+                            </label>
+
+                            <select id="status">
+
+                                <option>
+
+                                    Available
+
+                                </option>
+
+                                <option>
+
+                                    Running
+
+                                </option>
+
+                                <option>
+
+                                    Maintenance
+
+                                </option>
 
                             </select>
 
@@ -162,9 +358,17 @@
 
                         <div class="form-group full-width">
 
-                            <label>Description</label>
+                            <label>
 
-                            <textarea></textarea>
+                                Description
+
+                            </label>
+
+                            <textarea
+                                rows="4"
+                                placeholder="Vehicle Description">
+
+                            </textarea>
 
                         </div>
 
@@ -185,9 +389,12 @@
                 </button>
 
                 <button
-                    class="btn btn-success">
+                    class="btn btn-success"
+                    onclick="saveVehicle()">
 
-                    Save
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Vehicle
 
                 </button>
 
@@ -196,20 +403,45 @@
         </div>
 
     </div>
-    <div class="loader-overlay" id="loader">
 
-    <div class="loader"></div>
+    <!-- ==========================================
+         Loader
+    =========================================== -->
 
-</div>
+    <div
+        class="loader-overlay"
+        id="loader">
 
+        <div class="loader"></div>
 
+    </div>
 
+    <!-- ==========================================
+         Footer
+    =========================================== -->
 
-    <!-- JavaScript -->
+    <footer
+        style="
+        margin-left:260px;
+        padding:20px;
+        background:white;
+        border-top:1px solid #e5e7eb;
+        text-align:center;
+        color:#64748b;">
 
-    <script src="js/utils.js"></script>
+        © 2026 TransitOps Smart Transport Operations Platform
+
+    </footer>
+
+    <!-- ==========================================
+         JavaScript
+    =========================================== -->
 
     <script src="js/components.js"></script>
+
+    <script src="js/api.js"></script>
+
+    <script src="js/utils.js"></script>
 
     <script src="js/vehicles.js"></script>
 

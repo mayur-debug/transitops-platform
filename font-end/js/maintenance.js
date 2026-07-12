@@ -2,231 +2,420 @@ const token = localStorage.getItem("token");
 
 let editId = null;
 
-loadMaintenance();
+// ==========================================
+// Load Page
+// ==========================================
 
-async function loadMaintenance(){
+window.onload = () => {
 
-    await loadVehicles();
+    loadMaintenances();
 
-    const response = await fetch(`${API_URL}/maintenance`,{
+    loadVehicles();
 
-        headers:{
-            Authorization:"Bearer "+token
-        }
+};
 
-    });
+// ==========================================
+// Load Maintenance Records
+// ==========================================
 
-    const data = await response.json();
+async function loadMaintenances() {
 
-    displayMaintenance(data);
+    showLoader();
+
+    try {
+
+        const response = await fetch(`${API_URL}/maintenance`, {
+
+            headers: {
+
+                Authorization: `Bearer ${token}`
+
+            }
+
+        });
+
+        const maintenances = await response.json();
+
+        displayMaintenances(maintenances);
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        alert("Unable to load maintenance records.");
+
+    }
+
+    finally {
+
+        hideLoader();
+
+    }
 
 }
 
-function displayMaintenance(records){
+// ==========================================
+// Display Maintenance
+// ==========================================
+
+function displayMaintenances(data) {
 
     const table = document.getElementById("maintenanceTable");
 
     table.innerHTML = "";
 
-    records.forEach((record,index)=>{
+    data.forEach((item, index) => {
 
         table.innerHTML += `
 
-<tr>
+        <tr>
 
-<td>${index+1}</td>
+            <td>${index + 1}</td>
 
-<td>${record.vehicle.number}</td>
+            <td>${item.vehicle?.number || "-"}</td>
 
-<td>${record.serviceType}</td>
+            <td>${item.service}</td>
 
-<td>₹${record.cost}</td>
+            <td>${item.date}</td>
 
-<td>${record.date}</td>
+            <td>₹${item.cost}</td>
 
-<td>${record.status}</td>
+            <td>
 
-<td>
+                <span class="status ${item.status.toLowerCase().replace(" ","")}">
 
-<button
-onclick="editMaintenance('${record._id}')">
+                    ${item.status}
 
-Edit
+                </span>
 
-</button>
+            </td>
 
-<button
-onclick="deleteMaintenance('${record._id}')">
+            <td>
 
-Delete
+                <div class="action-buttons">
 
-</button>
+                    <button
+                    class="btn-edit"
+                    onclick="editMaintenance('${item._id}')">
 
-</td>
+                        <i class="fa-solid fa-pen"></i>
 
-</tr>
+                    </button>
 
-`;
+                    <button
+                    class="btn-delete"
+                    onclick="deleteMaintenance('${item._id}')">
 
-    });
+                        <i class="fa-solid fa-trash"></i>
 
-}
+                    </button>
 
-async function loadVehicles(){
+                </div>
 
-    const response = await fetch(`${API_URL}/vehicles`,{
+            </td>
 
-        headers:{
-            Authorization:"Bearer "+token
-        }
+        </tr>
 
-    });
-
-    const vehicles = await response.json();
-
-    const select = document.getElementById("vehicle");
-
-    select.innerHTML="";
-
-    vehicles.forEach(vehicle=>{
-
-        select.innerHTML += `
-
-<option value="${vehicle._id}">
-
-${vehicle.number}
-
-</option>
-
-`;
+        `;
 
     });
 
 }
 
-function openForm(){
+// ==========================================
+// Load Vehicles
+// ==========================================
 
-    editId = null;
+async function loadVehicles() {
 
-    document.getElementById("formTitle").innerHTML="Add Maintenance";
+    try {
 
-    document.getElementById("maintenanceForm").style.display="block";
+        const response = await fetch(`${API_URL}/vehicles`, {
+
+            headers: {
+
+                Authorization: `Bearer ${token}`
+
+            }
+
+        });
+
+        const vehicles = await response.json();
+
+        const select = document.getElementById("vehicle");
+
+        select.innerHTML = `<option value="">Select Vehicle</option>`;
+
+        vehicles.forEach(vehicle => {
+
+            select.innerHTML += `
+
+            <option value="${vehicle._id}">
+
+                ${vehicle.number}
+
+            </option>
+
+            `;
+
+        });
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+    }
 
 }
 
-function closeForm(){
+// ==========================================
+// Save Maintenance
+// ==========================================
 
-    document.getElementById("maintenanceForm").style.display="none";
+async function saveMaintenance() {
 
-}
+    const maintenance = {
 
-async function saveMaintenance(){
+        vehicle: document.getElementById("vehicle").value,
 
-    const maintenance={
+        service: document.getElementById("service").value,
 
-        vehicle:document.getElementById("vehicle").value,
+        date: document.getElementById("date").value,
 
-        serviceType:document.getElementById("serviceType").value,
+        cost: document.getElementById("cost").value,
 
-        cost:document.getElementById("cost").value,
+        status: document.getElementById("status").value,
 
-        date:document.getElementById("date").value,
+        mechanic: document.getElementById("mechanic").value,
 
-        status:document.getElementById("status").value
+        description: document.getElementById("description").value
 
     };
 
-    if(
-        !maintenance.vehicle ||
-        !maintenance.cost ||
-        !maintenance.date
-    ){
+    if (
 
-        alert("Please fill all required fields");
+        !maintenance.vehicle ||
+
+        !maintenance.service ||
+
+        !maintenance.date
+
+    ) {
+
+        alert("Please fill all required fields.");
 
         return;
 
     }
 
     const url = editId
+
         ? `${API_URL}/maintenance/${editId}`
+
         : `${API_URL}/maintenance`;
 
-    const method = editId
-        ? "PUT"
-        : "POST";
+    const method = editId ? "PUT" : "POST";
 
-    await fetch(url,{
+    showLoader();
 
-        method,
+    try {
 
-        headers:{
+        await fetch(url, {
 
-            "Content-Type":"application/json",
+            method,
 
-            Authorization:"Bearer "+token
+            headers: {
 
-        },
+                "Content-Type":"application/json",
 
-        body:JSON.stringify(maintenance)
+                Authorization:`Bearer ${token}`
 
-    });
+            },
 
-    closeForm();
+            body:JSON.stringify(maintenance)
 
-    loadMaintenance();
+        });
+
+        closeModal();
+
+        editId = null;
+
+        loadMaintenances();
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+    }
+
+    finally{
+
+        hideLoader();
+
+    }
 
 }
+
+// ==========================================
+// Edit Maintenance
+// ==========================================
 
 async function editMaintenance(id){
 
-    const response = await fetch(`${API_URL}/maintenance/${id}`,{
+    showLoader();
 
-        headers:{
+    try{
 
-            Authorization:"Bearer "+token
+        const response = await fetch(
 
-        }
+            `${API_URL}/maintenance/${id}`,
 
-    });
+            {
 
-    const record = await response.json();
+                headers:{
 
-    editId = id;
+                    Authorization:`Bearer ${token}`
 
-    document.getElementById("formTitle").innerHTML="Edit Maintenance";
+                }
 
-    document.getElementById("vehicle").value = record.vehicle._id;
+            }
 
-    document.getElementById("serviceType").value = record.serviceType;
+        );
 
-    document.getElementById("cost").value = record.cost;
+        const item = await response.json();
 
-    document.getElementById("date").value = record.date;
+        editId = id;
 
-    document.getElementById("status").value = record.status;
+        document.getElementById("vehicle").value = item.vehicle._id;
 
-    openForm();
+        document.getElementById("service").value = item.service;
+
+        document.getElementById("date").value = item.date;
+
+        document.getElementById("cost").value = item.cost;
+
+        document.getElementById("status").value = item.status;
+
+        document.getElementById("mechanic").value = item.mechanic;
+
+        document.getElementById("description").value = item.description;
+
+        document.getElementById("maintenanceFormTitle").innerHTML =
+
+            "Edit Maintenance";
+
+        openModal("maintenanceModal");
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+    }
+
+    finally{
+
+        hideLoader();
+
+    }
 
 }
 
+// ==========================================
+// Delete Maintenance
+// ==========================================
+
 async function deleteMaintenance(id){
 
-    if(!confirm("Delete this maintenance record?"))
+    if(!confirm("Delete maintenance record?"))
+
         return;
 
-    await fetch(`${API_URL}/maintenance/${id}`,{
+    showLoader();
 
-        method:"DELETE",
+    try{
 
-        headers:{
+        await fetch(
 
-            Authorization:"Bearer "+token
+            `${API_URL}/maintenance/${id}`,
 
-        }
+            {
 
-    });
+                method:"DELETE",
 
-    loadMaintenance();
+                headers:{
+
+                    Authorization:`Bearer ${token}`
+
+                }
+
+            }
+
+        );
+
+        loadMaintenances();
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+    }
+
+    finally{
+
+        hideLoader();
+
+    }
+
+}
+
+// ==========================================
+// Search Maintenance
+// ==========================================
+
+async function searchMaintenance(){
+
+    const search = document.getElementById("search").value;
+
+    const filter = document.getElementById("filter").value;
+
+    try{
+
+        const response = await fetch(
+
+            `${API_URL}/maintenance?search=${search}&status=${filter}`,
+
+            {
+
+                headers:{
+
+                    Authorization:`Bearer ${token}`
+
+                }
+
+            }
+
+        );
+
+        const data = await response.json();
+
+        displayMaintenances(data);
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+    }
 
 }

@@ -1,0 +1,261 @@
+/* ==========================================
+   Large Laptop (1200px)
+========================================== */
+
+@media screen and (max-width:1200px){
+
+.container{
+
+    width:95%;
+
+}
+
+.cards{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+.grid-4{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+/* ==========================================
+   Tablet (992px)
+========================================== */
+
+@media screen and (max-width:992px){
+
+.sidebar{
+
+    transform:translateX(-100%);
+
+}
+
+.sidebar.show{
+
+    transform:translateX(0);
+
+}
+
+.navbar{
+
+    left:0;
+
+}
+
+.main-content{
+
+    margin-left:0;
+
+    padding:20px;
+
+}
+
+.cards{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+.grid-2{
+
+    grid-template-columns:1fr;
+
+}
+
+.grid-3{
+
+    grid-template-columns:1fr;
+
+}
+
+.grid-4{
+
+    grid-template-columns:1fr;
+
+}
+
+.table-header{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+.search-box{
+
+    width:100%;
+
+}
+
+.search-box input{
+
+    width:100%;
+
+}
+
+}
+
+/* ==========================================
+   Mobile (768px)
+========================================== */
+
+@media screen and (max-width:768px){
+
+body{
+
+    font-size:14px;
+
+}
+
+.navbar{
+
+    height:60px;
+
+    padding:0 15px;
+
+}
+
+.page-heading{
+
+    font-size:26px;
+
+}
+
+.cards{
+
+    grid-template-columns:1fr;
+
+}
+
+.dashboard-card{
+
+    flex-direction:column;
+
+    text-align:center;
+
+    gap:20px;
+
+}
+
+.card-icon{
+
+    margin:auto;
+
+}
+
+.form-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.form-buttons{
+
+    flex-direction:column;
+
+}
+
+.table{
+
+    min-width:700px;
+
+}
+
+.table-container{
+
+    overflow-x:auto;
+
+}
+
+.modal-content{
+
+    width:95%;
+
+}
+
+.pagination{
+
+    justify-content:center;
+
+}
+
+.welcome-banner{
+
+    flex-direction:column;
+
+    text-align:center;
+
+    gap:20px;
+
+}
+
+}
+
+/* ==========================================
+   Small Mobile (480px)
+========================================== */
+
+@media screen and (max-width:480px){
+
+.page-heading{
+
+    font-size:22px;
+
+}
+
+.btn{
+
+    width:100%;
+
+}
+
+.nav-right{
+
+    gap:10px;
+
+}
+
+.profile-info{
+
+    display:none;
+
+}
+
+.search-box{
+
+    display:none;
+
+}
+
+.card-content h2{
+
+    font-size:28px;
+
+}
+
+.card-content h4{
+
+    font-size:15px;
+
+}
+
+.analytics-card{
+
+    padding:15px;
+
+}
+
+canvas{
+
+    height:220px !important;
+
+}
+
+}

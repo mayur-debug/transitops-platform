@@ -2,82 +2,138 @@ const token = localStorage.getItem("token");
 
 let editId = null;
 
-loadTrips();
+// ==========================================
+// Load Page
+// ==========================================
 
-async function loadTrips(){
+window.onload = () => {
 
-    await loadDrivers();
+    loadTrips();
 
-    await loadVehicles();
+    loadDrivers();
 
-    const response = await fetch(`${API_URL}/trips`,{
+    loadVehicles();
 
-        headers:{
-            Authorization:"Bearer " + token
-        }
+};
 
-    });
+// ==========================================
+// Load Trips
+// ==========================================
 
-    const trips = await response.json();
+async function loadTrips() {
 
-    displayTrips(trips);
+    showLoader();
+
+    try {
+
+        const response = await fetch(`${API_URL}/trips`, {
+
+            headers: {
+
+                Authorization: `Bearer ${token}`
+
+            }
+
+        });
+
+        const trips = await response.json();
+
+        displayTrips(trips);
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Unable to load trips.");
+
+    } finally {
+
+        hideLoader();
+
+    }
 
 }
 
-function displayTrips(trips){
+// ==========================================
+// Display Trips
+// ==========================================
+
+function displayTrips(trips) {
 
     const table = document.getElementById("tripTable");
 
     table.innerHTML = "";
 
-    trips.forEach((trip,index)=>{
+    trips.forEach((trip, index) => {
 
         table.innerHTML += `
 
-<tr>
+        <tr>
 
-<td>${index+1}</td>
+            <td>${index + 1}</td>
 
-<td>${trip.source}</td>
+            <td>${trip.driver?.name || "-"}</td>
 
-<td>${trip.destination}</td>
+            <td>${trip.vehicle?.number || "-"}</td>
 
-<td>${trip.driver.name}</td>
+            <td>${trip.source} → ${trip.destination}</td>
 
-<td>${trip.vehicle.number}</td>
+            <td>${trip.startDate}</td>
 
-<td>${trip.status}</td>
+            <td>
 
-<td>
+                <span class="status ${trip.status.toLowerCase()}">
 
-<button onclick="editTrip('${trip._id}')">
+                    ${trip.status}
 
-Edit
+                </span>
 
-</button>
+            </td>
 
-<button onclick="deleteTrip('${trip._id}')">
+            <td>
 
-Delete
+                <div class="action-buttons">
 
-</button>
+                    <button
+                        class="btn-edit"
+                        onclick="editTrip('${trip._id}')">
 
-</td>
+                        <i class="fa-solid fa-pen"></i>
 
-</tr>
+                    </button>
 
-`;
+                    <button
+                        class="btn-delete"
+                        onclick="deleteTrip('${trip._id}')">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                    </button>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        `;
 
     });
 
 }
 
-async function loadDrivers(){
+// ==========================================
+// Load Drivers
+// ==========================================
 
-    const response = await fetch(`${API_URL}/drivers`,{
+async function loadDrivers() {
 
-        headers:{
-            Authorization:"Bearer " + token
+    const response = await fetch(`${API_URL}/drivers`, {
+
+        headers: {
+
+            Authorization: `Bearer ${token}`
+
         }
 
     });
@@ -86,34 +142,36 @@ async function loadDrivers(){
 
     const select = document.getElementById("driver");
 
-    select.innerHTML = "";
+    select.innerHTML = `<option value="">Select Driver</option>`;
 
-    drivers.forEach(driver=>{
+    drivers.forEach(driver => {
 
-        if(driver.status==="Available"){
+        select.innerHTML += `
 
-            select.innerHTML += `
+        <option value="${driver._id}">
 
-<option value="${driver._id}">
+            ${driver.name}
 
-${driver.name}
+        </option>
 
-</option>
-
-`;
-
-        }
+        `;
 
     });
 
 }
 
-async function loadVehicles(){
+// ==========================================
+// Load Vehicles
+// ==========================================
 
-    const response = await fetch(`${API_URL}/vehicles`,{
+async function loadVehicles() {
 
-        headers:{
-            Authorization:"Bearer " + token
+    const response = await fetch(`${API_URL}/vehicles`, {
+
+        headers: {
+
+            Authorization: `Bearer ${token}`
+
         }
 
     });
@@ -122,134 +180,244 @@ async function loadVehicles(){
 
     const select = document.getElementById("vehicle");
 
-    select.innerHTML = "";
+    select.innerHTML = `<option value="">Select Vehicle</option>`;
 
-    vehicles.forEach(vehicle=>{
+    vehicles.forEach(vehicle => {
 
-        if(vehicle.status==="Available"){
+        select.innerHTML += `
 
-            select.innerHTML += `
+        <option value="${vehicle._id}">
 
-<option value="${vehicle._id}">
+            ${vehicle.number}
 
-${vehicle.number}
+        </option>
 
-</option>
-
-`;
-
-        }
+        `;
 
     });
 
 }
 
-function openForm(){
+// ==========================================
+// Save Trip
+// ==========================================
 
-    editId = null;
+async function saveTrip() {
 
-    document.getElementById("tripForm").style.display="block";
+    const trip = {
 
-}
+        driver: document.getElementById("driver").value,
 
-function closeForm(){
+        vehicle: document.getElementById("vehicle").value,
 
-    document.getElementById("tripForm").style.display="none";
+        source: document.getElementById("source").value,
 
-}
+        destination: document.getElementById("destination").value,
 
-async function saveTrip(){
+        startDate: document.getElementById("startDate").value,
 
-    const trip={
+        endDate: document.getElementById("endDate").value,
 
-        source:document.getElementById("source").value,
+        distance: document.getElementById("distance").value,
 
-        destination:document.getElementById("destination").value,
+        status: document.getElementById("status").value,
 
-        driver:document.getElementById("driver").value,
-
-        vehicle:document.getElementById("vehicle").value,
-
-        status:document.getElementById("status").value
+        description: document.getElementById("description").value
 
     };
 
+    if (!trip.driver || !trip.vehicle || !trip.source || !trip.destination) {
+
+        alert("Please fill all required fields.");
+
+        return;
+
+    }
+
     const url = editId
+
         ? `${API_URL}/trips/${editId}`
+
         : `${API_URL}/trips`;
 
-    const method = editId
-        ? "PUT"
-        : "POST";
+    const method = editId ? "PUT" : "POST";
 
-    await fetch(url,{
+    showLoader();
 
-        method,
+    try {
 
-        headers:{
+        await fetch(url, {
 
-            "Content-Type":"application/json",
+            method,
 
-            Authorization:"Bearer "+token
+            headers: {
 
-        },
+                "Content-Type":"application/json",
 
-        body:JSON.stringify(trip)
+                Authorization:`Bearer ${token}`
 
-    });
+            },
 
-    closeForm();
+            body:JSON.stringify(trip)
 
-    loadTrips();
+        });
+
+        closeModal();
+
+        editId = null;
+
+        loadTrips();
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+    }
+
+    finally{
+
+        hideLoader();
+
+    }
 
 }
+
+// ==========================================
+// Edit Trip
+// ==========================================
 
 async function editTrip(id){
 
-    const response = await fetch(`${API_URL}/trips/${id}`,{
+    showLoader();
 
-        headers:{
+    try{
 
-            Authorization:"Bearer "+token
+        const response=await fetch(`${API_URL}/trips/${id}`,{
 
-        }
+            headers:{
 
-    });
+                Authorization:`Bearer ${token}`
 
-    const trip = await response.json();
+            }
 
-    editId = id;
+        });
 
-    document.getElementById("source").value = trip.source;
+        const trip=await response.json();
 
-    document.getElementById("destination").value = trip.destination;
+        editId=id;
 
-    document.getElementById("driver").value = trip.driver._id;
+        document.getElementById("driver").value=trip.driver._id;
 
-    document.getElementById("vehicle").value = trip.vehicle._id;
+        document.getElementById("vehicle").value=trip.vehicle._id;
 
-    document.getElementById("status").value = trip.status;
+        document.getElementById("source").value=trip.source;
 
-    openForm();
+        document.getElementById("destination").value=trip.destination;
+
+        document.getElementById("startDate").value=trip.startDate;
+
+        document.getElementById("endDate").value=trip.endDate;
+
+        document.getElementById("distance").value=trip.distance;
+
+        document.getElementById("status").value=trip.status;
+
+        document.getElementById("description").value=trip.description;
+
+        document.getElementById("tripFormTitle").innerHTML="Edit Trip";
+
+        openModal("tripModal");
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+    }
+
+    finally{
+
+        hideLoader();
+
+    }
 
 }
 
+// ==========================================
+// Delete Trip
+// ==========================================
+
 async function deleteTrip(id){
 
-    if(!confirm("Delete Trip?")) return;
+    if(!confirm("Delete this trip?"))
 
-    await fetch(`${API_URL}/trips/${id}`,{
+        return;
 
-        method:"DELETE",
+    showLoader();
 
-        headers:{
+    try{
 
-            Authorization:"Bearer "+token
+        await fetch(`${API_URL}/trips/${id}`,{
+
+            method:"DELETE",
+
+            headers:{
+
+                Authorization:`Bearer ${token}`
+
+            }
+
+        });
+
+        loadTrips();
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+    }
+
+    finally{
+
+        hideLoader();
+
+    }
+
+}
+
+// ==========================================
+// Search Trip
+// ==========================================
+
+async function searchTrip(){
+
+    const search=document.getElementById("search").value;
+
+    const filter=document.getElementById("filter").value;
+
+    const response=await fetch(
+
+        `${API_URL}/trips?search=${search}&status=${filter}`,
+
+        {
+
+            headers:{
+
+                Authorization:`Bearer ${token}`
+
+            }
 
         }
 
-    });
+    );
 
-    loadTrips();
+    const trips=await response.json();
+
+    displayTrips(trips);
 
 }
