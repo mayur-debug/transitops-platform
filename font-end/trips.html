@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trip Management</title>
+    <link rel="stylesheet" href="css/trips.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Trip Management</h1>
+
+    <button onclick="openForm()">Create Trip</button>
+
+    <div id="tripForm" class="form" style="display:none">
+
+        <h2 id="formTitle">Create Trip</h2>
+
+        <input
+            id="source"
+            placeholder="Source">
+
+        <input
+            id="destination"
+            placeholder="Destination">
+
+        <select id="driver">
+
+        </select>
+
+        <select id="vehicle">
+
+        </select>
+
+        <select id="status">
+
+            <option>Pending</option>
+
+            <option>Running</option>
+
+            <option>Completed</option>
+
+        </select>
+
+        <button onclick="saveTrip()">
+            Save
+        </button>
+
+        <button onclick="closeForm()">
+            Cancel
+        </button>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>No.</th>
+            <th>Source</th>
+            <th>Destination</th>
+            <th>Driver</th>
+            <th>Vehicle</th>
+            <th>Status</th>
+            <th>Action</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody id="tripTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/trips.js"></script>
+
+</body>
+</html>

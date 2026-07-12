@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Maintenance</title>
+
+<link rel="stylesheet"
+href="css/maintenance.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Vehicle Maintenance</h1>
+
+<button onclick="openForm()">
+
+Add Maintenance
+
+</button>
+
+<div
+id="maintenanceForm"
+class="form"
+style="display:none">
+
+<h2 id="formTitle">
+
+Add Maintenance
+
+</h2>
+
+<select id="vehicle">
+
+</select>
+
+<select id="serviceType">
+
+<option>Oil Change</option>
+
+<option>Engine Repair</option>
+
+<option>Tyre Replacement</option>
+
+<option>General Service</option>
+
+<option>Battery Change</option>
+
+</select>
+
+<input
+type="number"
+id="cost"
+placeholder="Maintenance Cost">
+
+<input
+type="date"
+id="date">
+
+<select id="status">
+
+<option>Pending</option>
+
+<option>Completed</option>
+
+</select>
+
+<button onclick="saveMaintenance()">
+
+Save
+
+</button>
+
+<button onclick="closeForm()">
+
+Cancel
+
+</button>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>No.</th>
+
+<th>Vehicle</th>
+
+<th>Service</th>
+
+<th>Cost</th>
+
+<th>Date</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="maintenanceTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script src="js/api.js"></script>
+
+<script src="js/maintenance.js"></script>
+
+</body>
+
+</html>

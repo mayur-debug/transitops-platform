@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Driver Management</title>
+
+    <link rel="stylesheet" href="css/driver.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Driver Management</h1>
+
+    <div class="toolbar">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search Driver">
+
+        <select id="availability">
+
+            <option value="">All</option>
+
+            <option value="Available">
+                Available
+            </option>
+
+            <option value="On Trip">
+                On Trip
+            </option>
+
+        </select>
+
+        <button onclick="searchDriver()">
+
+            Search
+
+        </button>
+
+        <button onclick="openForm()">
+
+            Add Driver
+
+        </button>
+
+    </div>
+
+    <div id="driverForm" class="form" style="display:none">
+
+        <h2 id="title">
+
+            Add Driver
+
+        </h2>
+
+        <input
+            id="name"
+            placeholder="Driver Name">
+
+        <input
+            id="license"
+            placeholder="License Number">
+
+        <input
+            id="phone"
+            placeholder="Phone Number">
+
+        <select id="status">
+
+            <option>Available</option>
+
+            <option>On Trip</option>
+
+        </select>
+
+        <button onclick="saveDriver()">
+
+            Save
+
+        </button>
+
+        <button onclick="closeForm()">
+
+            Cancel
+
+        </button>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>No.</th>
+
+            <th>Name</th>
+
+            <th>License</th>
+
+            <th>Phone</th>
+
+            <th>Status</th>
+
+            <th>Action</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody id="driverTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/drivers.js"></script>
+
+</body>
+</html>
