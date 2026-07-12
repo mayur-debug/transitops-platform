@@ -1,0 +1,100 @@
+<nav class="navbar">
+
+    <div class="nav-left">
+
+        <i
+class="fa-solid fa-bars menu-btn"
+onclick="toggleSidebar()">
+</i>
+
+        <h2 class="page-title" id="pageTitle">
+
+            Dashboard
+
+        </h2>
+
+        <div class="search-box">
+
+            <input
+            type="text"
+            placeholder="Search...">
+
+            <i class="fa-solid fa-search"></i>
+
+        </div>
+
+    </div>
+
+    <div class="nav-right">
+
+        <div class="nav-icon">
+
+            <i class="fa-solid fa-bell"></i>
+
+            <span class="badge">3</span>
+
+        </div>
+
+        <div class="nav-icon">
+
+            <i class="fa-solid fa-envelope"></i>
+
+            <span class="badge">5</span>
+
+        </div>
+
+        <div class="profile" onclick="toggleProfileMenu()">
+
+            <img
+            src="assets/images/avatar.png"
+            alt="Profile">
+
+            <div class="profile-info">
+
+                <h4 id="username">
+
+                    User
+
+                </h4>
+
+                <p>
+
+                    Fleet Manager
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="dropdown" id="profileMenu">
+
+    <a href="settings.html">
+
+        <i class="fa-solid fa-user"></i>
+
+        Profile
+
+    </a>
+
+    <a href="settings.html">
+
+        <i class="fa-solid fa-gear"></i>
+
+        Settings
+
+    </a>
+
+    <a href="#" onclick="logout()">
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        Logout
+
+    </a>
+
+</div>

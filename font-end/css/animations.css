@@ -1,0 +1,350 @@
+/* ==========================================
+   Fade In
+========================================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+.fade-in{
+
+    animation:fadeIn .5s ease-in-out;
+
+}
+
+/* ==========================================
+   Slide From Top
+========================================== */
+
+@keyframes slideDown{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(-30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.slide-down{
+
+    animation:slideDown .5s ease;
+
+}
+
+/* ==========================================
+   Slide From Left
+========================================== */
+
+@keyframes slideLeft{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-50px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+.slide-left{
+
+    animation:slideLeft .5s ease;
+
+}
+
+/* ==========================================
+   Slide From Right
+========================================== */
+
+@keyframes slideRight{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(50px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+.slide-right{
+
+    animation:slideRight .5s ease;
+
+}
+
+/* ==========================================
+   Zoom In
+========================================== */
+
+@keyframes zoomIn{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.8);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+.zoom-in{
+
+    animation:zoomIn .4s ease;
+
+}
+
+/* ==========================================
+   Bounce
+========================================== */
+
+@keyframes bounce{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.bounce:hover{
+
+    animation:bounce .5s ease;
+
+}
+
+/* ==========================================
+   Rotate
+========================================== */
+
+.rotate:hover{
+
+    transform:rotate(360deg);
+
+    transition:.6s;
+
+}
+
+/* ==========================================
+   Pulse
+========================================== */
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.05);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+.pulse:hover{
+
+    animation:pulse .6s ease;
+
+}
+
+/* ==========================================
+   Floating
+========================================== */
+
+@keyframes floating{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.floating{
+
+    animation:floating 3s ease-in-out infinite;
+
+}
+
+/* ==========================================
+   Button Hover
+========================================== */
+
+.btn{
+
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/* ==========================================
+   Card Hover
+========================================== */
+
+.dashboard-card{
+
+    transition:.3s;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+/* ==========================================
+   Table Row Hover
+========================================== */
+
+.table tbody tr{
+
+    transition:.3s;
+
+}
+
+.table tbody tr:hover{
+
+    transform:scale(1.01);
+
+}
+
+/* ==========================================
+   Input Focus
+========================================== */
+
+input,
+select,
+textarea{
+
+    transition:.3s;
+
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+
+    box-shadow:0 0 10px rgba(37,99,235,.25);
+
+}
+
+/* ==========================================
+   Modal Animation
+========================================== */
+
+.modal-content{
+
+    animation:zoomIn .35s ease;
+
+}
+
+/* ==========================================
+   Loader Animation
+========================================== */
+
+.loader{
+
+    animation:spin 1s linear infinite;
+}
+
+/* ==========================================
+   Smooth Scroll
+========================================== */
+
+html{
+
+    scroll-behavior:smooth;
+
+}

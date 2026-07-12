@@ -3,98 +3,140 @@
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
 
-<title>Fuel & Expense Management</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="css/fuel.css">
+    <title>Fuel Management | TransitOps</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/tables.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/loader.css">
+    <link rel="stylesheet" href="css/utilities.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages/fuel.css">
 
 </head>
 
 <body>
 
+<div id="sidebar-container"></div>
+
+<div id="navbar-container"></div>
+
+<main class="main-content">
+
 <div class="container">
 
-<h1>Fuel & Expense Management</h1>
+<div class="flex-between mb-3">
 
-<button onclick="openForm()">
+<div>
+
+<h1 class="page-heading">
+
+Fuel Management
+
+</h1>
+
+<p>
+
+Manage vehicle fuel records and expenses.
+
+</p>
+
+</div>
+
+<button
+class="btn btn-primary"
+onclick="openModal('fuelModal')">
+
+<i class="fa-solid fa-gas-pump"></i>
 
 Add Fuel Record
-
-</button>
-
-<div id="fuelForm" class="form" style="display:none">
-
-<h2 id="formTitle">
-
-Add Fuel Record
-
-</h2>
-
-<select id="vehicle">
-
-</select>
-
-<input
-type="number"
-id="liters"
-placeholder="Fuel (Liters)">
-
-<input
-type="number"
-id="price"
-placeholder="Price Per Liter">
-
-<input
-type="number"
-id="otherExpense"
-placeholder="Other Expense">
-
-<input
-type="date"
-id="date">
-
-<button onclick="saveFuel()">
-
-Save
-
-</button>
-
-<button onclick="closeForm()">
-
-Cancel
 
 </button>
 
 </div>
 
-<h2>Total Expense :
-₹<span id="totalExpense">0</span>
+<!-- Search -->
 
-</h2>
+<div class="table-header">
 
-<table>
+<div class="table-search">
+
+<input
+type="text"
+id="search"
+placeholder="Search Fuel..."
+onkeyup="searchFuel()">
+
+<i class="fa-solid fa-search"></i>
+
+</div>
+
+<select
+id="filter"
+onchange="searchFuel()">
+
+<option value="">
+
+All Vehicles
+
+</option>
+
+</select>
+
+</div>
+
+<!-- Fuel Table -->
+
+<div class="table-container">
+
+<table class="table">
 
 <thead>
 
 <tr>
 
-<th>No.</th>
+<th>ID</th>
 
 <th>Vehicle</th>
 
+<th>Date</th>
+
+<th>Station</th>
+
 <th>Liters</th>
 
-<th>Price/Liter</th>
-
-<th>Fuel Cost</th>
-
-<th>Other Expense</th>
-
-<th>Total</th>
-
-<th>Date</th>
+<th>Cost</th>
 
 <th>Action</th>
 
@@ -110,8 +152,318 @@ Cancel
 
 </div>
 
-<script src="js/api.js"></script>
-<script src="js/fuel.js"></script>
+<!-- Pagination -->
+
+<div class="pagination">
+
+<button>
+
+<i class="fa-solid fa-angle-left"></i>
+
+</button>
+
+<button class="active">
+
+1
+
+</button>
+
+<button>
+
+2
+
+</button>
+
+<button>
+
+3
+
+</button>
+
+<button>
+
+<i class="fa-solid fa-angle-right"></i>
+
+</button>
+
+</div>
+
+</div>
+
+</main>
+    <!-- ==========================================
+         Add / Edit Fuel Modal
+    =========================================== -->
+
+    <div class="modal" id="fuelModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2 id="fuelFormTitle">
+
+                    Add Fuel Record
+
+                </h2>
+
+                <span
+                    class="close-btn"
+                    onclick="closeModal()">
+
+                    &times;
+
+                </span>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form id="fuelForm">
+
+                    <div class="form-grid">
+
+                        <!-- Vehicle -->
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Vehicle
+
+                            </label>
+
+                            <select id="vehicle">
+
+                                <option value="">
+
+                                    Select Vehicle
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Fuel Date -->
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Fuel Date
+
+                            </label>
+
+                            <input
+                                type="date"
+                                id="date">
+
+                        </div>
+
+                        <!-- Fuel Station -->
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Fuel Station
+
+                            </label>
+
+                            <input
+                                type="text"
+                                id="station"
+                                placeholder="Enter Fuel Station">
+
+                        </div>
+
+                        <!-- Fuel Type -->
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Fuel Type
+
+                            </label>
+
+                            <select id="fuelType">
+
+                                <option>Diesel</option>
+
+                                <option>Petrol</option>
+
+                                <option>CNG</option>
+
+                                <option>Electric</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Liters -->
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Quantity (Liters)
+
+                            </label>
+
+                            <input
+                                type="number"
+                                id="liters"
+                                placeholder="Enter Liters">
+
+                        </div>
+
+                        <!-- Cost -->
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Total Cost (₹)
+
+                            </label>
+
+                            <input
+                                type="number"
+                                id="cost"
+                                placeholder="Enter Cost">
+
+                        </div>
+
+                        <!-- Odometer -->
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Odometer Reading
+
+                            </label>
+
+                            <input
+                                type="number"
+                                id="odometer"
+                                placeholder="Enter KM Reading">
+
+                        </div>
+
+                        <!-- Payment -->
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Payment Method
+
+                            </label>
+
+                            <select id="payment">
+
+                                <option>Cash</option>
+
+                                <option>Card</option>
+
+                                <option>UPI</option>
+
+                                <option>Company Account</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Notes -->
+
+                        <div class="form-group full-width">
+
+                            <label>
+
+                                Notes
+
+                            </label>
+
+                            <textarea
+                                id="notes"
+                                rows="4"
+                                placeholder="Additional Notes"></textarea>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-outline"
+                    onclick="closeModal()">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    class="btn btn-success"
+                    onclick="saveFuel()">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Fuel Record
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         Loader
+    =========================================== -->
+
+    <div class="loader-overlay" id="loader">
+
+        <div class="loader"></div>
+
+    </div>
+
+    <!-- ==========================================
+         Footer
+    =========================================== -->
+
+    <footer
+        style="
+        margin-left:260px;
+        padding:20px;
+        background:white;
+        border-top:1px solid #e5e7eb;
+        text-align:center;
+        color:#64748b;">
+
+        © 2026 TransitOps Smart Transport Operations Platform
+
+    </footer>
+
+    <!-- ==========================================
+         JavaScript Files
+    =========================================== -->
+
+    <script src="js/components.js"></script>
+
+    <script src="js/api.js"></script>
+
+    <script src="js/utils.js"></script>
+
+    <script src="js/fuel.js"></script>
 
 </body>
 

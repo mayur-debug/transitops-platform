@@ -2,18 +2,25 @@ const token = localStorage.getItem("token");
 
 let editId = null;
 
-loadVehicles();
+// Load vehicles when page opens
+window.onload = () => {
+    loadVehicles();
+};
+
+// ===============================
+// Load Vehicles
+// ===============================
 
 async function loadVehicles() {
+
+    showLoader();
 
     try {
 
         const response = await fetch(`${API_URL}/vehicles`, {
 
             headers: {
-
-                Authorization: "Bearer " + token
-
+                Authorization: `Bearer ${token}`
             }
 
         });
@@ -22,15 +29,23 @@ async function loadVehicles() {
 
         displayVehicles(vehicles);
 
-    }
+    } catch (error) {
 
-    catch (error) {
+        console.error(error);
 
-        console.log(error);
+        alert("Unable to load vehicles.");
+
+    } finally {
+
+        hideLoader();
 
     }
 
 }
+
+// ===============================
+// Display Vehicles
+// ===============================
 
 function displayVehicles(vehicles) {
 
@@ -42,57 +57,59 @@ function displayVehicles(vehicles) {
 
         table.innerHTML += `
 
-<tr>
+        <tr>
 
-<td>${index + 1}</td>
+            <td>${index + 1}</td>
 
-<td>${vehicle.number}</td>
+            <td>${vehicle.number}</td>
 
-<td>${vehicle.type}</td>
+            <td>${vehicle.type}</td>
 
-<td>${vehicle.capacity}</td>
+            <td>${vehicle.capacity}</td>
 
-<td>${vehicle.status}</td>
+            <td>
 
-<td>
+                <span class="status ${vehicle.status.toLowerCase()}">
 
-<button onclick="editVehicle('${vehicle._id}')">
+                    ${vehicle.status}
 
-Edit
+                </span>
 
-</button>
+            </td>
 
-<button onclick="deleteVehicle('${vehicle._id}')">
+            <td>
 
-Delete
+                <div class="action-buttons">
 
-</button>
+                    <button class="btn-edit"
+                        onclick="editVehicle('${vehicle._id}')">
 
-</td>
+                        <i class="fa-solid fa-pen"></i>
 
-</tr>
+                    </button>
 
-`;
+                    <button class="btn-delete"
+                        onclick="deleteVehicle('${vehicle._id}')">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                    </button>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        `;
 
     });
 
 }
 
-function openAddForm() {
-
-    editId = null;
-
-    document.getElementById("formTitle").innerHTML = "Add Vehicle";
-
-    document.getElementById("formContainer").style.display = "block";
-
-}
-
-function closeForm() {
-
-    document.getElementById("formContainer").style.display = "none";
-
-}
+// ===============================
+// Save Vehicle
+// ===============================
 
 async function saveVehicle() {
 
@@ -110,7 +127,7 @@ async function saveVehicle() {
 
     if (!vehicle.number || !vehicle.type) {
 
-        alert("Please fill all required fields");
+        alert("Please fill all required fields.");
 
         return;
 
@@ -122,95 +139,145 @@ async function saveVehicle() {
 
     const method = editId ? "PUT" : "POST";
 
-    await fetch(url, {
+    showLoader();
 
-        method,
+    try {
 
-        headers: {
+        await fetch(url, {
 
-            "Content-Type": "application/json",
+            method,
 
-            Authorization: "Bearer " + token
+            headers: {
 
-        },
+                "Content-Type": "application/json",
 
-        body: JSON.stringify(vehicle)
+                Authorization: `Bearer ${token}`
 
-    });
+            },
 
-    closeForm();
+            body: JSON.stringify(vehicle)
 
-    loadVehicles();
+        });
+
+        closeModal();
+
+        editId = null;
+
+        loadVehicles();
+
+    } catch (error) {
+
+        console.error(error);
+
+    } finally {
+
+        hideLoader();
+
+    }
 
 }
+
+// ===============================
+// Edit Vehicle
+// ===============================
 
 async function editVehicle(id) {
 
-    const response = await fetch(`${API_URL}/vehicles/${id}`, {
+    showLoader();
 
-        headers: {
+    try {
 
-            Authorization: "Bearer " + token
+        const response = await fetch(`${API_URL}/vehicles/${id}`, {
 
-        }
+            headers: {
 
-    });
+                Authorization: `Bearer ${token}`
 
-    const vehicle = await response.json();
+            }
 
-    editId = id;
+        });
 
-    document.getElementById("formTitle").innerHTML = "Edit Vehicle";
+        const vehicle = await response.json();
 
-    document.getElementById("number").value = vehicle.number;
+        editId = id;
 
-    document.getElementById("type").value = vehicle.type;
+        document.getElementById("number").value = vehicle.number;
 
-    document.getElementById("capacity").value = vehicle.capacity;
+        document.getElementById("type").value = vehicle.type;
 
-    document.getElementById("status").value = vehicle.status;
+        document.getElementById("capacity").value = vehicle.capacity;
 
-    document.getElementById("formContainer").style.display = "block";
+        document.getElementById("status").value = vehicle.status;
+
+        openModal("vehicleModal");
+
+    } catch (error) {
+
+        console.error(error);
+
+    } finally {
+
+        hideLoader();
+
+    }
 
 }
+
+// ===============================
+// Delete Vehicle
+// ===============================
 
 async function deleteVehicle(id) {
 
-    if (!confirm("Delete Vehicle?"))
+    if (!confirm("Delete this vehicle?")) return;
 
-        return;
+    showLoader();
 
-    await fetch(`${API_URL}/vehicles/${id}`, {
+    try {
 
-        method: "DELETE",
+        await fetch(`${API_URL}/vehicles/${id}`, {
 
-        headers: {
+            method: "DELETE",
 
-            Authorization: "Bearer " + token
+            headers: {
 
-        }
+                Authorization: `Bearer ${token}`
 
-    });
+            }
 
-    loadVehicles();
+        });
+
+        loadVehicles();
+
+    } catch (error) {
+
+        console.error(error);
+
+    } finally {
+
+        hideLoader();
+
+    }
 
 }
+
+// ===============================
+// Search Vehicle
+// ===============================
 
 async function searchVehicle() {
 
     const search = document.getElementById("search").value;
 
-    const filter = document.getElementById("filter").value;
-
     const response = await fetch(
 
-        `${API_URL}/vehicles?search=${search}&status=${filter}`,
+        `${API_URL}/vehicles?search=${search}`,
 
         {
 
             headers: {
 
-                Authorization: "Bearer " + token
+                Authorization: `Bearer ${token}`
 
             }
 

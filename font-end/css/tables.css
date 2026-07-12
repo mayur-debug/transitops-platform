@@ -1,0 +1,365 @@
+/* ==========================================
+   Table Container
+========================================== */
+
+.table-container{
+
+    background:var(--card-color);
+
+    padding:20px;
+
+    border-radius:var(--radius-md);
+
+    box-shadow:var(--shadow-md);
+
+    margin-top:25px;
+
+    overflow-x:auto;
+
+}
+
+/* ==========================================
+   Table Header
+========================================== */
+
+.table-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+    flex-wrap:wrap;
+
+    gap:15px;
+
+}
+
+.table-title{
+
+    font-size:24px;
+
+    font-weight:600;
+
+}
+
+/* ==========================================
+   Search Box
+========================================== */
+
+.table-search{
+
+    position:relative;
+
+}
+
+.table-search input{
+
+    width:280px;
+
+    padding:12px 40px 12px 15px;
+
+    border:1px solid var(--border-color);
+
+    border-radius:30px;
+
+}
+
+.table-search i{
+
+    position:absolute;
+
+    right:15px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:var(--text-gray);
+
+}
+
+/* ==========================================
+   Table
+========================================== */
+
+.table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.table thead{
+
+    background:var(--primary-color);
+
+    color:white;
+
+}
+
+.table th{
+
+    padding:16px;
+
+    text-align:left;
+
+    font-weight:600;
+
+}
+
+.table td{
+
+    padding:16px;
+
+    border-bottom:1px solid #e5e7eb;
+
+}
+
+.table tbody tr{
+
+    transition:.3s;
+
+}
+
+.table tbody tr:hover{
+
+    background:#f8fafc;
+
+}
+
+/* ==========================================
+   Zebra Rows
+========================================== */
+
+.table tbody tr:nth-child(even){
+
+    background:#fafafa;
+
+}
+
+/* ==========================================
+   Action Buttons
+========================================== */
+
+.action-buttons{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+.btn-edit{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:8px 12px;
+
+    border-radius:5px;
+
+    cursor:pointer;
+
+}
+
+.btn-delete{
+
+    background:#dc2626;
+
+    color:white;
+
+    border:none;
+
+    padding:8px 12px;
+
+    border-radius:5px;
+
+    cursor:pointer;
+
+}
+
+.btn-view{
+
+    background:#16a34a;
+
+    color:white;
+
+    border:none;
+
+    padding:8px 12px;
+
+    border-radius:5px;
+
+    cursor:pointer;
+
+}
+
+.btn-edit:hover{
+
+    background:#1d4ed8;
+
+}
+
+.btn-delete:hover{
+
+    background:#b91c1c;
+
+}
+
+.btn-view:hover{
+
+    background:#15803d;
+
+}
+
+/* ==========================================
+   Status Badge
+========================================== */
+
+.status{
+
+    display:inline-block;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:500;
+
+}
+
+.status.available{
+
+    background:#dcfce7;
+
+    color:#15803d;
+
+}
+
+.status.running{
+
+    background:#dbeafe;
+
+    color:#1d4ed8;
+
+}
+
+.status.maintenance{
+
+    background:#fee2e2;
+
+    color:#b91c1c;
+
+}
+
+.status.completed{
+
+    background:#dcfce7;
+
+    color:#15803d;
+
+}
+
+.status.pending{
+
+    background:#fef3c7;
+
+    color:#b45309;
+
+}
+
+/* ==========================================
+   Pagination
+========================================== */
+
+.pagination{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-top:20px;
+
+}
+
+.pagination button{
+
+    width:40px;
+
+    height:40px;
+
+    border:none;
+
+    background:white;
+
+    box-shadow:var(--shadow-sm);
+
+    border-radius:5px;
+
+    cursor:pointer;
+
+}
+
+.pagination button.active{
+
+    background:var(--primary-color);
+
+    color:white;
+
+}
+
+/* ==========================================
+   Empty Data
+========================================== */
+
+.no-data{
+
+    text-align:center;
+
+    padding:40px;
+
+    color:var(--text-gray);
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media(max-width:768px){
+
+.table-header{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+}
+
+.table-search input{
+
+width:100%;
+
+}
+
+.action-buttons{
+
+flex-direction:column;
+
+}
+
+}

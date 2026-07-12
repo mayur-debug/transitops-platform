@@ -3,133 +3,894 @@
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
 
-<title>TransitOps Dashboard</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="css/dashboard.css">
+    <title>Dashboard | TransitOps</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Chart JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/tables.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/loader.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages/dashboard.css">
+    <link rel="stylesheet" href="css/animations.css">
 
 </head>
 
 <body>
 
-<div class="container">
+    <!-- Sidebar -->
 
-    <aside class="sidebar">
+    <div id="sidebar-container"></div>
 
-        <h2>TransitOps</h2>
+    <!-- Navbar -->
 
-        <ul>
+    <div id="navbar-container"></div>
 
-            <li class="active">Dashboard</li>
+    <!-- Main Content -->
 
-            <li><a href="vehicles.html">Vehicles</a></li>
+    <main class="main-content">
 
-            <li><a href="drivers.html">Drivers</a></li>
+        <div class="container">
 
-            <li><a href="trips.html">Trips</a></li>
+            <!-- Page Header -->
 
-            <li><a href="maintenance.html">Maintenance</a></li>
+            <div class="flex-between mb-3">
 
-            <li><a href="fuel.html">Fuel</a></li>
+                <div>
 
-            <li><a href="reports.html">Reports</a></li>
+                    <h1 class="page-heading">
 
-            <li onclick="logout()">Logout</li>
+                        Dashboard
 
-        </ul>
+                    </h1>
 
-    </aside>
+                    <p>
 
-    <main class="content">
+                        Welcome to TransitOps Smart Transport Operations Platform
 
-        <header>
+                    </p>
 
-            <h1>Dashboard</h1>
+                </div>
 
-            <div>
+                <div>
 
-                Welcome,
+                    <button class="btn btn-primary">
 
-                <span id="username"></span>
+                        <i class="fa-solid fa-download"></i>
 
-            </div>
+                        Export Report
 
-        </header>
+                    </button>
 
-        <section class="cards">
-
-            <div class="card">
-
-                <h3>Total Vehicles</h3>
-
-                <h1 id="vehicleCount">0</h1>
+                </div>
 
             </div>
 
-            <div class="card">
+            <!-- Welcome Banner -->
 
-                <h3>Total Drivers</h3>
+            <div class="welcome-banner">
 
-                <h1 id="driverCount">0</h1>
+                <div>
+
+                    <h2>
+
+                        Welcome Back 👋
+
+                    </h2>
+
+                    <p>
+
+                        Manage vehicles, drivers, trips,
+                        maintenance and reports from one place.
+
+                    </p>
+
+                </div>
+
+                <i class="fa-solid fa-bus"></i>
 
             </div>
 
-            <div class="card">
+            <!-- Quick Actions -->
 
-                <h3>Running Trips</h3>
+            <div class="flex mt-3" style="gap:15px; flex-wrap:wrap;">
 
-                <h1 id="tripCount">0</h1>
+                <button class="btn btn-primary">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Vehicle
+
+                </button>
+
+                <button class="btn btn-success">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Add Driver
+
+                </button>
+
+                <button class="btn btn-warning">
+
+                    <i class="fa-solid fa-route"></i>
+
+                    Create Trip
+
+                </button>
+
+                <button class="btn btn-secondary">
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    View Reports
+
+                </button>
 
             </div>
 
-            <div class="card">
+            <!-- Dashboard Cards Start -->
+             <!-- ==========================================
+     Dashboard Cards
+========================================== -->
 
-                <h3>Revenue</h3>
+<div class="cards">
 
-                <h1 id="revenue">$0</h1>
+    <!-- Total Vehicles -->
 
-            </div>
+    <div class="dashboard-card">
 
-        </section>
+        <div class="card-content">
 
-        <section class="table-section">
+            <h4>Total Vehicles</h4>
 
-            <h2>Recent Trips</h2>
+            <h2 id="vehicleCount">156</h2>
 
-            <table>
+            <p>
 
-                <thead>
+                <i class="fa-solid fa-arrow-trend-up"></i>
 
-                    <tr>
+                +12 This Month
 
-                        <th>Trip ID</th>
+            </p>
 
-                        <th>Driver</th>
+        </div>
 
-                        <th>Vehicle</th>
+        <div class="card-icon bg-blue">
 
-                        <th>Status</th>
+            <i class="fa-solid fa-truck"></i>
 
-                    </tr>
+        </div>
 
-                </thead>
+    </div>
 
-                <tbody id="tripTable">
+    <!-- Total Drivers -->
 
-                </tbody>
+    <div class="dashboard-card">
 
-            </table>
+        <div class="card-content">
 
-        </section>
+            <h4>Total Drivers</h4>
 
-    </main>
+            <h2 id="driverCount">89</h2>
+
+            <p>
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                82 Active
+
+            </p>
+
+        </div>
+
+        <div class="card-icon bg-green">
+
+            <i class="fa-solid fa-user"></i>
+
+        </div>
+
+    </div>
+
+    <!-- Total Trips -->
+
+    <div class="dashboard-card">
+
+        <div class="card-content">
+
+            <h4>Total Trips</h4>
+
+            <h2 id="tripCount">354</h2>
+
+            <p>
+
+                <i class="fa-solid fa-route"></i>
+
+                18 Running
+
+            </p>
+
+        </div>
+
+        <div class="card-icon bg-orange">
+
+            <i class="fa-solid fa-route"></i>
+
+        </div>
+
+    </div>
+
+    <!-- Fuel Cost -->
+
+    <div class="dashboard-card">
+
+        <div class="card-content">
+
+            <h4>Fuel Cost</h4>
+
+            <h2 id="fuelCost">₹1.25L</h2>
+
+            <p>
+
+                Current Month
+
+            </p>
+
+        </div>
+
+        <div class="card-icon bg-red">
+
+            <i class="fa-solid fa-gas-pump"></i>
+
+        </div>
+
+    </div>
 
 </div>
 
-<script src="js/api.js"></script>
-<script src="js/dashboard.js"></script>
+<!-- ==========================================
+     Statistics Cards
+========================================== -->
+
+<div class="grid-4 mt-3">
+
+    <div class="small-card">
+
+        <h3>Available Vehicles</h3>
+
+        <h2 id="availableVehicles">124</h2>
+
+        <span class="badge-success">
+
+            Available
+
+        </span>
+
+    </div>
+
+    <div class="small-card">
+
+        <h3>Vehicles in Maintenance</h3>
+
+        <h2 id="maintenanceVehicles">12</h2>
+
+        <span class="badge-danger">
+
+            Maintenance
+
+        </span>
+
+    </div>
+
+    <div class="small-card">
+
+        <h3>Completed Trips</h3>
+
+        <h2 id="completedTrips">278</h2>
+
+        <span class="badge-success">
+
+            Completed
+
+        </span>
+
+    </div>
+
+    <div class="small-card">
+
+        <h3>Pending Trips</h3>
+
+        <h2 id="pendingTrips">21</h2>
+
+        <span class="badge-warning">
+
+            Pending
+
+        </span>
+
+    </div>
+
+</div>
+
+<!-- ==========================================
+     Charts Section Starts
+========================================== -->
+
+<div class="grid-2 mt-3">
+
+    <div class="analytics-card">
+
+        <h3>
+
+            Monthly Revenue
+
+        </h3>
+
+        <canvas id="revenueChart"></canvas>
+
+    </div>
+
+    <div class="analytics-card">
+
+        <h3>
+
+            Vehicle Status
+
+        </h3>
+
+        <canvas id="vehicleChart"></canvas>
+
+    </div>
+
+</div>
+
+<!-- Continue with Part 3 -->
+ <!-- ==========================================
+     Dashboard Grid
+========================================== -->
+
+<div class="dashboard-grid">
+
+    <!-- ======================================
+         Recent Trips
+    ======================================= -->
+
+    <div class="table-container">
+
+        <div class="table-header">
+
+            <h2 class="table-title">
+
+                Recent Trips
+
+            </h2>
+
+            <a href="trips.html"
+               class="btn btn-primary btn-sm">
+
+                View All
+
+            </a>
+
+        </div>
+
+        <table class="table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Trip ID</th>
+
+                    <th>Driver</th>
+
+                    <th>Vehicle</th>
+
+                    <th>Route</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="recentTrips">
+
+                <tr>
+
+                    <td>#TR001</td>
+
+                    <td>Rahul Sharma</td>
+
+                    <td>GJ01AB1234</td>
+
+                    <td>Ahmedabad → Surat</td>
+
+                    <td>
+
+                        <span class="status running">
+
+                            Running
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>#TR002</td>
+
+                    <td>Amit Patel</td>
+
+                    <td>GJ18CD5678</td>
+
+                    <td>Rajkot → Vadodara</td>
+
+                    <td>
+
+                        <span class="status completed">
+
+                            Completed
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>#TR003</td>
+
+                    <td>Karan Singh</td>
+
+                    <td>MH12XY9876</td>
+
+                    <td>Surat → Mumbai</td>
+
+                    <td>
+
+                        <span class="status pending">
+
+                            Pending
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>#TR004</td>
+
+                    <td>Vikas Kumar</td>
+
+                    <td>RJ14AB4587</td>
+
+                    <td>Jaipur → Ahmedabad</td>
+
+                    <td>
+
+                        <span class="status maintenance">
+
+                            Delayed
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- ======================================
+         Recent Activities
+    ======================================= -->
+
+    <div class="activity-card">
+
+        <h3>
+
+            Recent Activities
+
+        </h3>
+
+        <ul class="activity-list">
+
+            <li>
+
+                <span>
+
+                    🚚 New Vehicle Added
+
+                </span>
+
+                <span>
+
+                    5 min ago
+
+                </span>
+
+            </li>
+
+            <li>
+
+                <span>
+
+                    👤 Driver Assigned
+
+                </span>
+
+                <span>
+
+                    20 min ago
+
+                </span>
+
+            </li>
+
+            <li>
+
+                <span>
+
+                    🛣 Trip Completed
+
+                </span>
+
+                <span>
+
+                    45 min ago
+
+                </span>
+
+            </li>
+
+            <li>
+
+                <span>
+
+                    ⛽ Fuel Record Updated
+
+                </span>
+
+                <span>
+
+                    1 hour ago
+
+                </span>
+
+            </li>
+
+            <li>
+
+                <span>
+
+                    🔧 Maintenance Scheduled
+
+                </span>
+
+                <span>
+
+                    Today
+
+                </span>
+
+            </li>
+
+            <li>
+
+                <span>
+
+                    📊 Monthly Report Generated
+
+                </span>
+
+                <span>
+
+                    Today
+
+                </span>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+<!-- ==========================================
+     Upcoming Maintenance
+========================================== -->
+
+<div class="table-container mt-3">
+
+    <div class="table-header">
+
+        <h2 class="table-title">
+
+            Upcoming Maintenance
+
+        </h2>
+
+    </div>
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+
+                <th>Vehicle</th>
+
+                <th>Date</th>
+
+                <th>Service</th>
+
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr>
+
+                <td>GJ01AB1234</td>
+
+                <td>15 July 2026</td>
+
+                <td>Oil Change</td>
+
+                <td>
+
+                    <span class="status pending">
+
+                        Pending
+
+                    </span>
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>MH12XY9876</td>
+
+                <td>18 July 2026</td>
+
+                <td>Brake Inspection</td>
+
+                <td>
+
+                    <span class="status available">
+
+                        Scheduled
+
+                    </span>
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>RJ14AB4587</td>
+
+                <td>20 July 2026</td>
+
+                <td>Engine Service</td>
+
+                <td>
+
+                    <span class="status maintenance">
+
+                        Urgent
+
+                    </span>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- Continue with Part 4 -->
+         </div>
+
+    </main>
+
+    <!-- ==========================================
+         Loader
+    =========================================== -->
+
+    <div class="loader-overlay" id="loader">
+
+        <div class="loader"></div>
+
+    </div>
+
+    <!-- ==========================================
+         Footer
+    =========================================== -->
+
+    <footer
+        style="
+        margin-left:260px;
+        background:white;
+        padding:20px;
+        text-align:center;
+        border-top:1px solid #e5e7eb;
+        color:#64748b;">
+
+        © 2026 TransitOps Smart Transport Operations Platform
+
+    </footer>
+
+    <!-- ==========================================
+         JavaScript Files
+    =========================================== -->
+
+    <script src="js/components.js"></script>
+
+    <script src="js/api.js"></script>
+
+    <script src="js/utils.js"></script>
+
+    <script src="js/dashboard.js"></script>
+
+    <!-- ==========================================
+         Dashboard Charts
+    =========================================== -->
+
+    <script>
+
+    const revenueChart = document.getElementById("revenueChart");
+
+    if(revenueChart){
+
+        new Chart(revenueChart,{
+
+            type:"line",
+
+            data:{
+
+                labels:[
+                    "Jan",
+                    "Feb",
+                    "Mar",
+                    "Apr",
+                    "May",
+                    "Jun"
+                ],
+
+                datasets:[{
+
+                    label:"Revenue",
+
+                    data:[
+                        12000,
+                        18000,
+                        15000,
+                        24000,
+                        28000,
+                        35000
+                    ],
+
+                    borderColor:"#2563eb",
+
+                    backgroundColor:"rgba(37,99,235,.2)",
+
+                    fill:true,
+
+                    tension:.4
+
+                }]
+
+            }
+
+        });
+
+    }
+
+
+
+    const vehicleChart=document.getElementById("vehicleChart");
+
+    if(vehicleChart){
+
+        new Chart(vehicleChart,{
+
+            type:"doughnut",
+
+            data:{
+
+                labels:[
+
+                    "Available",
+
+                    "Running",
+
+                    "Maintenance"
+
+                ],
+
+                datasets:[{
+
+                    data:[
+
+                        124,
+
+                        18,
+
+                        12
+
+                    ],
+
+                    backgroundColor:[
+
+                        "#22c55e",
+
+                        "#3b82f6",
+
+                        "#ef4444"
+
+                    ]
+
+                }]
+
+            }
+
+        });
+
+    }
+
+    </script>
 
 </body>
 

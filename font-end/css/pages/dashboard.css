@@ -1,0 +1,241 @@
+/* ==========================================
+   Dashboard Page
+========================================== */
+
+.main-content{
+
+    margin-left:260px;
+
+    margin-top:70px;
+
+    padding:30px;
+
+    min-height:100vh;
+
+    background:var(--background-color);
+
+}
+
+/* ==========================================
+   Page Heading
+========================================== */
+
+.page-heading{
+
+    font-size:32px;
+
+    font-weight:600;
+
+    margin-bottom:25px;
+
+    color:var(--text-dark);
+
+}
+
+/* ==========================================
+   Analytics Section
+========================================== */
+
+.analytics-card{
+
+    background:white;
+
+    border-radius:10px;
+
+    padding:25px;
+
+    box-shadow:var(--shadow-md);
+
+}
+
+.analytics-card h3{
+
+    margin-bottom:20px;
+
+}
+
+/* ==========================================
+   Charts
+========================================== */
+
+canvas{
+
+    width:100% !important;
+
+    height:320px !important;
+
+}
+
+/* ==========================================
+   Recent Trips
+========================================== */
+
+.table-container{
+
+    margin-top:35px;
+
+}
+
+/* ==========================================
+   Dashboard Cards Spacing
+========================================== */
+
+.cards{
+
+    margin-top:25px;
+
+}
+
+/* ==========================================
+   Dashboard Grid
+========================================== */
+
+.dashboard-grid{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:25px;
+
+    margin-top:30px;
+
+}
+
+/* ==========================================
+   Recent Activity
+========================================== */
+
+.activity-card{
+
+    background:white;
+
+    border-radius:10px;
+
+    padding:20px;
+
+    box-shadow:var(--shadow-md);
+
+}
+
+.activity-card h3{
+
+    margin-bottom:20px;
+
+}
+
+.activity-list{
+
+    list-style:none;
+
+}
+
+.activity-list li{
+
+    padding:15px 0;
+
+    border-bottom:1px solid #e5e7eb;
+
+    display:flex;
+
+    justify-content:space-between;
+
+}
+
+.activity-list li:last-child{
+
+    border-bottom:none;
+
+}
+
+/* ==========================================
+   Welcome Banner
+========================================== */
+
+.welcome-banner{
+
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+
+    color:white;
+
+    padding:30px;
+
+    border-radius:12px;
+
+    margin-bottom:30px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.welcome-banner h2{
+
+    margin-bottom:10px;
+
+}
+
+.welcome-banner p{
+
+    color:#e2e8f0;
+
+}
+
+.welcome-banner i{
+
+    font-size:70px;
+
+    opacity:.3;
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media(max-width:992px){
+
+.main-content{
+
+margin-left:0;
+
+padding:20px;
+
+}
+
+.dashboard-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.page-heading{
+
+font-size:26px;
+
+}
+
+.welcome-banner{
+
+flex-direction:column;
+
+text-align:center;
+
+gap:20px;
+
+}
+
+canvas{
+
+height:250px !important;
+
+}
+
+}

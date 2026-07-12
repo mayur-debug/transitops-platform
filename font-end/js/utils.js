@@ -67,3 +67,52 @@ function confirmDelete() {
     return confirm("Are you sure you want to delete this record?");
 
 }
+function toggleProfileMenu(){
+
+    document
+    .getElementById("profileMenu")
+    .classList.toggle("active");
+
+}
+function toggleSidebar(){
+
+    document
+        .getElementById("sidebar")
+        .classList
+        .toggle("show");
+
+}
+function openModal(id){
+
+    document
+        .getElementById(id)
+        .classList
+        .add("show");
+
+}
+
+function closeModal(){
+
+    document
+        .querySelector(".modal.show")
+        ?.classList
+        .remove("show");
+
+}
+function showLoader(){
+
+    document
+        .getElementById("loader")
+        .classList
+        .add("show");
+
+}
+
+function hideLoader(){
+
+    document
+        .getElementById("loader")
+        .classList
+        .remove("show");
+
+}

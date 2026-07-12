@@ -2,16 +2,28 @@ const token = localStorage.getItem("token");
 
 let editId = null;
 
-loadDrivers();
+// ==========================================
+// Load Drivers
+// ==========================================
 
-async function loadDrivers(){
+window.onload = () => {
 
-    try{
+    loadDrivers();
 
-        const response = await fetch(`${API_URL}/drivers`,{
+};
 
-            headers:{
-                Authorization:"Bearer " + token
+async function loadDrivers() {
+
+    showLoader();
+
+    try {
+
+        const response = await fetch(`${API_URL}/drivers`, {
+
+            headers: {
+
+                Authorization: `Bearer ${token}`
+
             }
 
         });
@@ -20,203 +32,300 @@ async function loadDrivers(){
 
         displayDrivers(drivers);
 
-    }
+    } catch (error) {
 
-    catch(error){
+        console.error(error);
 
-        console.log(error);
+        alert("Unable to load drivers.");
+
+    } finally {
+
+        hideLoader();
 
     }
 
 }
 
-function displayDrivers(drivers){
+// ==========================================
+// Display Drivers
+// ==========================================
+
+function displayDrivers(drivers) {
 
     const table = document.getElementById("driverTable");
 
     table.innerHTML = "";
 
-    drivers.forEach((driver,index)=>{
+    drivers.forEach((driver, index) => {
 
         table.innerHTML += `
 
-<tr>
+        <tr>
 
-<td>${index+1}</td>
+            <td>${index + 1}</td>
 
-<td>${driver.name}</td>
+            <td>${driver.name}</td>
 
-<td>${driver.license}</td>
+            <td>${driver.license}</td>
 
-<td>${driver.phone}</td>
+            <td>${driver.phone}</td>
 
-<td>${driver.status}</td>
+            <td>
 
-<td>
+                <span class="status ${driver.status.toLowerCase()}">
 
-<button onclick="editDriver('${driver._id}')">
+                    ${driver.status}
 
-Edit
+                </span>
 
-</button>
+            </td>
 
-<button onclick="deleteDriver('${driver._id}')">
+            <td>
 
-Delete
+                <div class="action-buttons">
 
-</button>
+                    <button
+                        class="btn-edit"
+                        onclick="editDriver('${driver._id}')">
 
-</td>
+                        <i class="fa-solid fa-pen"></i>
 
-</tr>
+                    </button>
 
-`;
+                    <button
+                        class="btn-delete"
+                        onclick="deleteDriver('${driver._id}')">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                    </button>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        `;
 
     });
 
 }
 
-function openForm(){
+// ==========================================
+// Save Driver
+// ==========================================
 
-    editId = null;
-
-    document.getElementById("title").innerHTML = "Add Driver";
-
-    document.getElementById("driverForm").style.display = "block";
-
-}
-
-function closeForm(){
-
-    document.getElementById("driverForm").style.display = "none";
-
-}
-
-async function saveDriver(){
+async function saveDriver() {
 
     const driver = {
 
-        name:document.getElementById("name").value,
+        name: document.getElementById("name").value,
 
-        license:document.getElementById("license").value,
+        license: document.getElementById("license").value,
 
-        phone:document.getElementById("phone").value,
+        phone: document.getElementById("phone").value,
 
-        status:document.getElementById("status").value
+        email: document.getElementById("email").value,
+
+        experience: document.getElementById("experience").value,
+
+        status: document.getElementById("status").value,
+
+        address: document.getElementById("address").value
 
     };
 
-    if(driver.name==="" || driver.license===""){
+    if (!driver.name || !driver.license || !driver.phone) {
 
-        alert("Please fill all required fields");
+        alert("Please fill all required fields.");
 
         return;
 
     }
 
     const url = editId
+
         ? `${API_URL}/drivers/${editId}`
+
         : `${API_URL}/drivers`;
 
     const method = editId ? "PUT" : "POST";
 
-    await fetch(url,{
+    showLoader();
 
-        method,
+    try {
 
-        headers:{
+        await fetch(url, {
 
-            "Content-Type":"application/json",
+            method,
 
-            Authorization:"Bearer "+token
+            headers: {
 
-        },
+                "Content-Type": "application/json",
 
-        body:JSON.stringify(driver)
+                Authorization: `Bearer ${token}`
 
-    });
+            },
 
-    closeForm();
+            body: JSON.stringify(driver)
 
-    loadDrivers();
+        });
 
-}
+        closeModal();
 
-async function editDriver(id){
+        editId = null;
 
-    const response = await fetch(`${API_URL}/drivers/${id}`,{
+        loadDrivers();
 
-        headers:{
+    } catch (error) {
 
-            Authorization:"Bearer "+token
+        console.error(error);
 
-        }
+    } finally {
 
-    });
+        hideLoader();
 
-    const driver = await response.json();
-
-    editId = id;
-
-    document.getElementById("title").innerHTML = "Edit Driver";
-
-    document.getElementById("name").value = driver.name;
-
-    document.getElementById("license").value = driver.license;
-
-    document.getElementById("phone").value = driver.phone;
-
-    document.getElementById("status").value = driver.status;
-
-    document.getElementById("driverForm").style.display = "block";
+    }
 
 }
 
-async function deleteDriver(id){
+// ==========================================
+// Edit Driver
+// ==========================================
 
-    if(!confirm("Delete Driver?"))
+async function editDriver(id) {
+
+    showLoader();
+
+    try {
+
+        const response = await fetch(`${API_URL}/drivers/${id}`, {
+
+            headers: {
+
+                Authorization: `Bearer ${token}`
+
+            }
+
+        });
+
+        const driver = await response.json();
+
+        editId = id;
+
+        document.getElementById("name").value = driver.name;
+
+        document.getElementById("license").value = driver.license;
+
+        document.getElementById("phone").value = driver.phone;
+
+        document.getElementById("email").value = driver.email;
+
+        document.getElementById("experience").value = driver.experience;
+
+        document.getElementById("status").value = driver.status;
+
+        document.getElementById("address").value = driver.address;
+
+        document.getElementById("formTitle").innerHTML = "Edit Driver";
+
+        openModal("driverModal");
+
+    } catch (error) {
+
+        console.error(error);
+
+    } finally {
+
+        hideLoader();
+
+    }
+
+}
+
+// ==========================================
+// Delete Driver
+// ==========================================
+
+async function deleteDriver(id) {
+
+    if (!confirm("Delete this driver?"))
+
         return;
 
-    await fetch(`${API_URL}/drivers/${id}`,{
+    showLoader();
 
-        method:"DELETE",
+    try {
 
-        headers:{
+        await fetch(`${API_URL}/drivers/${id}`, {
 
-            Authorization:"Bearer "+token
+            method: "DELETE",
 
-        }
+            headers: {
 
-    });
+                Authorization: `Bearer ${token}`
 
-    loadDrivers();
+            }
+
+        });
+
+        loadDrivers();
+
+    } catch (error) {
+
+        console.error(error);
+
+    } finally {
+
+        hideLoader();
+
+    }
 
 }
 
-async function searchDriver(){
+// ==========================================
+// Search Driver
+// ==========================================
+
+async function searchDriver() {
 
     const search = document.getElementById("search").value;
 
-    const availability = document.getElementById("availability").value;
+    const filter = document.getElementById("filter").value;
 
-    const response = await fetch(
+    showLoader();
 
-`${API_URL}/drivers?search=${search}&status=${availability}`,
+    try {
 
-{
+        const response = await fetch(
 
-headers:{
+            `${API_URL}/drivers?search=${search}&status=${filter}`,
 
-Authorization:"Bearer "+token
+            {
 
-}
+                headers: {
 
-}
+                    Authorization: `Bearer ${token}`
 
-);
+                }
 
-    const drivers = await response.json();
+            }
 
-    displayDrivers(drivers);
+        );
+
+        const drivers = await response.json();
+
+        displayDrivers(drivers);
+
+    } catch (error) {
+
+        console.error(error);
+
+    } finally {
+
+        hideLoader();
+
+    }
 
 }

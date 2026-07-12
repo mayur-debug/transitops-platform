@@ -2,127 +2,447 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <title>Driver Management</title>
 
-    <link rel="stylesheet" href="css/driver.css">
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Driver Management | TransitOps</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/tables.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/loader.css">
+    <link rel="stylesheet" href="css/utilities.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages/drivers.css">
+
 </head>
 
 <body>
 
-<div class="container">
+    <!-- Sidebar -->
 
-    <h1>Driver Management</h1>
+    <div id="sidebar-container"></div>
 
-    <div class="toolbar">
+    <!-- Navbar -->
 
-        <input
-            type="text"
-            id="search"
-            placeholder="Search Driver">
+    <div id="navbar-container"></div>
 
-        <select id="availability">
+    <!-- Main Content -->
 
-            <option value="">All</option>
+    <main class="main-content">
 
-            <option value="Available">
-                Available
-            </option>
+        <div class="container">
 
-            <option value="On Trip">
-                On Trip
-            </option>
+            <!-- Page Header -->
 
-        </select>
+            <div class="flex-between mb-3">
 
-        <button onclick="searchDriver()">
+                <div>
 
-            Search
+                    <h1 class="page-heading">
 
-        </button>
+                        Driver Management
 
-        <button onclick="openForm()">
+                    </h1>
 
-            Add Driver
+                    <p>
 
-        </button>
+                        Manage all drivers in the transport system.
+
+                    </p>
+
+                </div>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="openModal('driverModal')">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Add Driver
+
+                </button>
+
+            </div>
+
+            <!-- Search & Filter -->
+
+            <div class="table-header">
+
+                <div class="table-search">
+
+                    <input
+                        type="text"
+                        id="search"
+                        placeholder="Search Driver..."
+                        onkeyup="searchDriver()">
+
+                    <i class="fa-solid fa-search"></i>
+
+                </div>
+
+                <select
+                    id="filter"
+                    onchange="searchDriver()"
+                    style="width:220px;">
+
+                    <option value="">
+
+                        All Status
+
+                    </option>
+
+                    <option value="Available">
+
+                        Available
+
+                    </option>
+
+                    <option value="On Trip">
+
+                        On Trip
+
+                    </option>
+
+                    <option value="Leave">
+
+                        Leave
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Driver Table -->
+
+            <div class="table-container">
+
+                <table class="table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>No</th>
+
+                            <th>Name</th>
+
+                            <th>License No</th>
+
+                            <th>Phone</th>
+
+                            <th>Status</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="driverTable">
+
+                        <!-- Loaded from JavaScript -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Pagination -->
+
+            <div class="pagination">
+
+                <button>
+
+                    <i class="fa-solid fa-angle-left"></i>
+
+                </button>
+
+                <button class="active">
+
+                    1
+
+                </button>
+
+                <button>
+
+                    2
+
+                </button>
+
+                <button>
+
+                    3
+
+                </button>
+
+                <button>
+
+                    <i class="fa-solid fa-angle-right"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+        <!-- ==========================================
+         Add / Edit Driver Modal
+    =========================================== -->
+
+    <div class="modal" id="driverModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2 id="formTitle">
+
+                    Add Driver
+
+                </h2>
+
+                <span
+                    class="close-btn"
+                    onclick="closeModal()">
+
+                    &times;
+
+                </span>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form id="driverForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Driver Name
+
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Enter Driver Name">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+
+                                License Number
+
+                            </label>
+
+                            <input
+                                type="text"
+                                id="license"
+                                placeholder="Enter License Number">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Phone Number
+
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                placeholder="Enter Phone Number">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Email
+
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Enter Email">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Experience (Years)
+
+                            </label>
+
+                            <input
+                                type="number"
+                                id="experience"
+                                placeholder="Experience">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Status
+
+                            </label>
+
+                            <select id="status">
+
+                                <option>
+
+                                    Available
+
+                                </option>
+
+                                <option>
+
+                                    On Trip
+
+                                </option>
+
+                                <option>
+
+                                    Leave
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group full-width">
+
+                            <label>
+
+                                Address
+
+                            </label>
+
+                            <textarea
+                                id="address"
+                                rows="4"
+                                placeholder="Enter Driver Address"></textarea>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-outline"
+                    onclick="closeModal()">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    class="btn btn-success"
+                    onclick="saveDriver()">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Driver
+
+                </button>
+
+            </div>
+
+        </div>
 
     </div>
 
-    <div id="driverForm" class="form" style="display:none">
+    <!-- ==========================================
+         Loader
+    =========================================== -->
 
-        <h2 id="title">
+    <div class="loader-overlay" id="loader">
 
-            Add Driver
-
-        </h2>
-
-        <input
-            id="name"
-            placeholder="Driver Name">
-
-        <input
-            id="license"
-            placeholder="License Number">
-
-        <input
-            id="phone"
-            placeholder="Phone Number">
-
-        <select id="status">
-
-            <option>Available</option>
-
-            <option>On Trip</option>
-
-        </select>
-
-        <button onclick="saveDriver()">
-
-            Save
-
-        </button>
-
-        <button onclick="closeForm()">
-
-            Cancel
-
-        </button>
+        <div class="loader"></div>
 
     </div>
 
-    <table>
+    <!-- ==========================================
+         Footer
+    =========================================== -->
 
-        <thead>
+    <footer
+        style="
+        margin-left:260px;
+        padding:20px;
+        background:white;
+        border-top:1px solid #e5e7eb;
+        text-align:center;
+        color:#64748b;">
 
-        <tr>
+        © 2026 TransitOps Smart Transport Operations Platform
 
-            <th>No.</th>
+    </footer>
 
-            <th>Name</th>
+    <!-- ==========================================
+         JavaScript
+    =========================================== -->
 
-            <th>License</th>
+    <script src="js/components.js"></script>
 
-            <th>Phone</th>
+    <script src="js/api.js"></script>
 
-            <th>Status</th>
+    <script src="js/utils.js"></script>
 
-            <th>Action</th>
-
-        </tr>
-
-        </thead>
-
-        <tbody id="driverTable">
-
-        </tbody>
-
-    </table>
-
-</div>
-
-<script src="js/api.js"></script>
-<script src="js/drivers.js"></script>
+    <script src="js/drivers.js"></script>
 
 </body>
+
 </html>

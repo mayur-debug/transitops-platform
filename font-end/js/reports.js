@@ -1,162 +1,273 @@
 const token = localStorage.getItem("token");
 
-loadReports();
+// ==========================================
+// Page Load
+// ==========================================
 
-async function loadReports(){
+window.onload = () => {
 
-try{
+    loadReports();
 
-const response = await fetch(`${API_URL}/reports`,{
+};
 
-headers:{
+// ==========================================
+// Load Reports
+// ==========================================
 
-Authorization:"Bearer "+token
+async function loadReports() {
 
-}
+    showLoader();
 
-});
+    try {
 
-const data = await response.json();
+        const fromDate = document.getElementById("fromDate").value;
 
-document.getElementById("revenue").innerHTML =
-"₹"+data.totalRevenue;
+        const toDate = document.getElementById("toDate").value;
 
-document.getElementById("expense").innerHTML =
-"₹"+data.totalExpense;
+        const response = await fetch(
 
-document.getElementById("trips").innerHTML =
-data.totalTrips;
+            `${API_URL}/reports?from=${fromDate}&to=${toDate}`,
 
-document.getElementById("vehicles").innerHTML =
-data.totalVehicles;
+            {
 
-drawExpenseChart(data.monthlyExpense);
+                headers: {
 
-drawVehicleChart(data.vehicleStatus);
+                    Authorization: `Bearer ${token}`
 
-}
+                }
 
-catch(error){
+            }
 
-console.log(error);
+        );
 
-}
+        const data = await response.json();
 
-}
+        updateSummaryCards(data.summary);
 
-function drawExpenseChart(expense){
+        displayReportTable(data.reports);
 
-const ctx =
-document.getElementById("expenseChart");
+        loadCharts(data.chart);
 
-new Chart(ctx,{
+    }
 
-type:"bar",
+    catch (error) {
 
-data:{
+        console.error(error);
 
-labels:[
-"Jan",
-"Feb",
-"Mar",
-"Apr",
-"May",
-"Jun"
-],
+        alert("Unable to load reports.");
 
-datasets:[{
+    }
 
-label:"Fuel Expense",
+    finally {
 
-data:expense,
+        hideLoader();
 
-backgroundColor:"#2563eb"
-
-}]
+    }
 
 }
 
-});
+// ==========================================
+// Summary Cards
+// ==========================================
+
+function updateSummaryCards(summary) {
+
+    document.getElementById("totalTrips").textContent =
+
+        summary.totalTrips;
+
+    document.getElementById("fuelExpense").textContent =
+
+        `₹${summary.fuelExpense}`;
+
+    document.getElementById("maintenanceExpense").textContent =
+
+        `₹${summary.maintenanceExpense}`;
+
+    document.getElementById("revenue").textContent =
+
+        `₹${summary.revenue}`;
 
 }
 
-function drawVehicleChart(vehicle){
+// ==========================================
+// Report Table
+// ==========================================
 
-const ctx =
-document.getElementById("vehicleChart");
+function displayReportTable(reports) {
 
-new Chart(ctx,{
+    const table = document.getElementById("reportTable");
 
-type:"pie",
+    table.innerHTML = "";
 
-data:{
+    reports.forEach(report => {
 
-labels:[
+        table.innerHTML += `
 
-"Available",
+        <tr>
 
-"Running",
+            <td>${report.date}</td>
 
-"Maintenance"
+            <td>${report.vehicle}</td>
 
-],
+            <td>${report.driver}</td>
 
-datasets:[{
+            <td>${report.trips}</td>
 
-data:[
+            <td class="expense">
 
-vehicle.available,
+                ₹${report.fuel}
 
-vehicle.running,
+            </td>
 
-vehicle.maintenance
+            <td class="expense">
 
-],
+                ₹${report.maintenance}
 
-backgroundColor:[
+            </td>
 
-"#16a34a",
+            <td class="revenue">
 
-"#2563eb",
+                ₹${report.revenue}
 
-"#dc2626"
+            </td>
 
-]
+        </tr>
 
-}]
+        `;
 
-}
-
-});
-
-}
-
-async function downloadCSV(){
-
-const response =
-await fetch(`${API_URL}/reports/export`,{
-
-headers:{
-
-Authorization:"Bearer "+token
+    });
 
 }
 
-});
+// ==========================================
+// Charts
+// ==========================================
 
-const blob =
-await response.blob();
+let tripChart;
 
-const url =
-window.URL.createObjectURL(blob);
+let expenseChart;
 
-const a =
-document.createElement("a");
+function loadCharts(chartData) {
 
-a.href=url;
+    if (tripChart)
 
-a.download="Transit_Report.csv";
+        tripChart.destroy();
 
-a.click();
+    if (expenseChart)
+
+        expenseChart.destroy();
+
+    tripChart = new Chart(
+
+        document.getElementById("tripChart"),
+
+        {
+
+            type: "bar",
+
+            data: {
+
+                labels: chartData.months,
+
+                datasets: [
+
+                    {
+
+                        label: "Trips",
+
+                        data: chartData.trips,
+
+                        backgroundColor: "#2563eb"
+
+                    }
+
+                ]
+
+            }
+
+        }
+
+    );
+
+    expenseChart = new Chart(
+
+        document.getElementById("expenseChart"),
+
+        {
+
+            type: "pie",
+
+            data: {
+
+                labels: [
+
+                    "Fuel",
+
+                    "Maintenance"
+
+                ],
+
+                datasets: [
+
+                    {
+
+                        data: [
+
+                            chartData.fuel,
+
+                            chartData.maintenance
+
+                        ],
+
+                        backgroundColor: [
+
+                            "#ef4444",
+
+                            "#f59e0b"
+
+                        ]
+
+                    }
+
+                ]
+
+            }
+
+        }
+
+    );
+
+}
+
+// ==========================================
+// Export PDF
+// ==========================================
+
+async function exportPDF() {
+
+    window.open(
+
+        `${API_URL}/reports/export/pdf?token=${token}`,
+
+        "_blank"
+
+    );
+
+}
+
+// ==========================================
+// Export Excel
+// ==========================================
+
+async function exportExcel() {
+
+    window.open(
+
+        `${API_URL}/reports/export/excel?token=${token}`,
+
+        "_blank"
+
+    );
 
 }

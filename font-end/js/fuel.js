@@ -2,248 +2,440 @@ const token = localStorage.getItem("token");
 
 let editId = null;
 
-loadFuel();
+// ==========================================
+// Load Page
+// ==========================================
 
-async function loadFuel(){
+window.onload = () => {
 
-    await loadVehicles();
+    loadFuelRecords();
 
-    const response = await fetch(`${API_URL}/fuel`,{
+    loadVehicles();
 
-        headers:{
+};
 
-            Authorization:"Bearer "+token
+// ==========================================
+// Load Fuel Records
+// ==========================================
 
-        }
+async function loadFuelRecords() {
 
-    });
+    showLoader();
 
-    const records = await response.json();
+    try {
 
-    displayFuel(records);
+        const response = await fetch(`${API_URL}/fuel`, {
 
-}
+            headers: {
 
-async function loadVehicles(){
+                Authorization: `Bearer ${token}`
 
-    const response = await fetch(`${API_URL}/vehicles`,{
+            }
 
-        headers:{
+        });
 
-            Authorization:"Bearer "+token
+        const fuelRecords = await response.json();
 
-        }
+        displayFuelRecords(fuelRecords);
 
-    });
+    }
 
-    const vehicles = await response.json();
+    catch (error) {
 
-    const select = document.getElementById("vehicle");
+        console.error(error);
 
-    select.innerHTML="";
+        alert("Unable to load fuel records.");
 
-    vehicles.forEach(vehicle=>{
+    }
 
-        select.innerHTML += `
+    finally {
 
-<option value="${vehicle._id}">
+        hideLoader();
 
-${vehicle.number}
-
-</option>
-
-`;
-
-    });
+    }
 
 }
 
-function displayFuel(records){
+// ==========================================
+// Display Fuel Records
+// ==========================================
+
+function displayFuelRecords(records) {
 
     const table = document.getElementById("fuelTable");
 
-    table.innerHTML="";
+    table.innerHTML = "";
 
-    let grandTotal = 0;
-
-    records.forEach((record,index)=>{
-
-        const fuelCost = record.liters * record.price;
-
-        const total = fuelCost + record.otherExpense;
-
-        grandTotal += total;
+    records.forEach((record, index) => {
 
         table.innerHTML += `
 
-<tr>
+        <tr>
 
-<td>${index+1}</td>
+            <td>${index + 1}</td>
 
-<td>${record.vehicle.number}</td>
+            <td>${record.vehicle?.number || "-"}</td>
 
-<td>${record.liters}</td>
+            <td>${record.date}</td>
 
-<td>₹${record.price}</td>
+            <td>${record.station}</td>
 
-<td>₹${fuelCost}</td>
+            <td>${record.liters} L</td>
 
-<td>₹${record.otherExpense}</td>
+            <td class="cost">₹${record.cost}</td>
 
-<td>₹${total}</td>
+            <td>
 
-<td>${record.date}</td>
+                <div class="action-buttons">
 
-<td>
+                    <button
+                    class="btn-edit"
+                    onclick="editFuel('${record._id}')">
 
-<button onclick="editFuel('${record._id}')">
+                        <i class="fa-solid fa-pen"></i>
 
-Edit
+                    </button>
 
-</button>
+                    <button
+                    class="btn-delete"
+                    onclick="deleteFuel('${record._id}')">
 
-<button onclick="deleteFuel('${record._id}')">
+                        <i class="fa-solid fa-trash"></i>
 
-Delete
+                    </button>
 
-</button>
+                </div>
 
-</td>
+            </td>
 
-</tr>
+        </tr>
 
-`;
+        `;
 
     });
 
-    document.getElementById("totalExpense").innerHTML = grandTotal;
+}
+
+// ==========================================
+// Load Vehicles
+// ==========================================
+
+async function loadVehicles() {
+
+    try {
+
+        const response = await fetch(`${API_URL}/vehicles`, {
+
+            headers: {
+
+                Authorization: `Bearer ${token}`
+
+            }
+
+        });
+
+        const vehicles = await response.json();
+
+        const vehicleSelect = document.getElementById("vehicle");
+
+        const filterSelect = document.getElementById("filter");
+
+        vehicleSelect.innerHTML =
+            `<option value="">Select Vehicle</option>`;
+
+        filterSelect.innerHTML =
+            `<option value="">All Vehicles</option>`;
+
+        vehicles.forEach(vehicle => {
+
+            vehicleSelect.innerHTML += `
+
+            <option value="${vehicle._id}">
+
+                ${vehicle.number}
+
+            </option>
+
+            `;
+
+            filterSelect.innerHTML += `
+
+            <option value="${vehicle._id}">
+
+                ${vehicle.number}
+
+            </option>
+
+            `;
+
+        });
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+    }
 
 }
 
-function openForm(){
+// ==========================================
+// Save Fuel Record
+// ==========================================
 
-    editId = null;
+async function saveFuel() {
 
-    document.getElementById("formTitle").innerHTML = "Add Fuel Record";
+    const fuel = {
 
-    document.getElementById("fuelForm").style.display = "block";
+        vehicle: document.getElementById("vehicle").value,
 
-}
+        date: document.getElementById("date").value,
 
-function closeForm(){
+        station: document.getElementById("station").value,
 
-    document.getElementById("fuelForm").style.display = "none";
+        fuelType: document.getElementById("fuelType").value,
 
-}
+        liters: document.getElementById("liters").value,
 
-async function saveFuel(){
+        cost: document.getElementById("cost").value,
 
-    const fuel={
+        odometer: document.getElementById("odometer").value,
 
-        vehicle:document.getElementById("vehicle").value,
+        payment: document.getElementById("payment").value,
 
-        liters:Number(document.getElementById("liters").value),
-
-        price:Number(document.getElementById("price").value),
-
-        otherExpense:Number(document.getElementById("otherExpense").value),
-
-        date:document.getElementById("date").value
+        notes: document.getElementById("notes").value
 
     };
 
-    if(
-        !fuel.vehicle ||
-        !fuel.liters ||
-        !fuel.price ||
-        !fuel.date
-    ){
+    if (
 
-        alert("Please fill all required fields");
+        !fuel.vehicle ||
+
+        !fuel.date ||
+
+        !fuel.station ||
+
+        !fuel.liters ||
+
+        !fuel.cost
+
+    ) {
+
+        alert("Please fill all required fields.");
 
         return;
 
     }
 
     const url = editId
+
         ? `${API_URL}/fuel/${editId}`
+
         : `${API_URL}/fuel`;
 
-    const method = editId
-        ? "PUT"
-        : "POST";
+    const method = editId ? "PUT" : "POST";
 
-    await fetch(url,{
+    showLoader();
 
-        method,
+    try {
 
-        headers:{
+        await fetch(url, {
 
-            "Content-Type":"application/json",
+            method,
 
-            Authorization:"Bearer "+token
+            headers: {
 
-        },
+                "Content-Type":"application/json",
 
-        body:JSON.stringify(fuel)
+                Authorization:`Bearer ${token}`
 
-    });
+            },
 
-    closeForm();
+            body:JSON.stringify(fuel)
 
-    loadFuel();
+        });
+
+        closeModal();
+
+        editId = null;
+
+        loadFuelRecords();
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+    }
+
+    finally{
+
+        hideLoader();
+
+    }
 
 }
+
+// ==========================================
+// Edit Fuel Record
+// ==========================================
 
 async function editFuel(id){
 
-    const response = await fetch(`${API_URL}/fuel/${id}`,{
+    showLoader();
 
-        headers:{
+    try{
 
-            Authorization:"Bearer "+token
+        const response = await fetch(
 
-        }
+            `${API_URL}/fuel/${id}`,
 
-    });
+            {
 
-    const fuel = await response.json();
+                headers:{
 
-    editId = id;
+                    Authorization:`Bearer ${token}`
 
-    document.getElementById("formTitle").innerHTML = "Edit Fuel Record";
+                }
 
-    document.getElementById("vehicle").value = fuel.vehicle._id;
+            }
 
-    document.getElementById("liters").value = fuel.liters;
+        );
 
-    document.getElementById("price").value = fuel.price;
+        const fuel = await response.json();
 
-    document.getElementById("otherExpense").value = fuel.otherExpense;
+        editId = id;
 
-    document.getElementById("date").value = fuel.date;
+        document.getElementById("vehicle").value = fuel.vehicle._id;
 
-    openForm();
+        document.getElementById("date").value = fuel.date;
+
+        document.getElementById("station").value = fuel.station;
+
+        document.getElementById("fuelType").value = fuel.fuelType;
+
+        document.getElementById("liters").value = fuel.liters;
+
+        document.getElementById("cost").value = fuel.cost;
+
+        document.getElementById("odometer").value = fuel.odometer;
+
+        document.getElementById("payment").value = fuel.payment;
+
+        document.getElementById("notes").value = fuel.notes;
+
+        document.getElementById("fuelFormTitle").innerHTML =
+
+            "Edit Fuel Record";
+
+        openModal("fuelModal");
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+    }
+
+    finally{
+
+        hideLoader();
+
+    }
 
 }
 
+// ==========================================
+// Delete Fuel Record
+// ==========================================
+
 async function deleteFuel(id){
 
-    if(!confirm("Delete this record?"))
+    if(!confirm("Delete fuel record?"))
+
         return;
 
-    await fetch(`${API_URL}/fuel/${id}`,{
+    showLoader();
 
-        method:"DELETE",
+    try{
 
-        headers:{
+        await fetch(
 
-            Authorization:"Bearer "+token
+            `${API_URL}/fuel/${id}`,
 
-        }
+            {
 
-    });
+                method:"DELETE",
 
-    loadFuel();
+                headers:{
+
+                    Authorization:`Bearer ${token}`
+
+                }
+
+            }
+
+        );
+
+        loadFuelRecords();
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+    }
+
+    finally{
+
+        hideLoader();
+
+    }
+
+}
+
+// ==========================================
+// Search Fuel Records
+// ==========================================
+
+async function searchFuel(){
+
+    const search = document.getElementById("search").value;
+
+    const vehicle = document.getElementById("filter").value;
+
+    try{
+
+        const response = await fetch(
+
+            `${API_URL}/fuel?search=${search}&vehicle=${vehicle}`,
+
+            {
+
+                headers:{
+
+                    Authorization:`Bearer ${token}`
+
+                }
+
+            }
+
+        );
+
+        const records = await response.json();
+
+        displayFuelRecords(records);
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+    }
 
 }

@@ -3,82 +3,339 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<title>Reports</title>
+    <title>Reports | TransitOps</title>
 
-<link rel="stylesheet" href="css/reports.css">
+    <!-- Google Fonts -->
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Chart JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/tables.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/utilities.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages/reports.css">
 
 </head>
 
 <body>
 
+<div id="sidebar-container"></div>
+
+<div id="navbar-container"></div>
+
+<main class="main-content">
+
 <div class="container">
 
-<h1>Reports & Analytics</h1>
+<div class="flex-between mb-3">
 
-<div class="cards">
+<div>
 
-<div class="card">
+<h1 class="page-heading">
 
-<h3>Total Revenue</h3>
+Reports & Analytics
 
-<h2 id="revenue">₹0</h2>
+</h1>
 
-</div>
+<p>
 
-<div class="card">
+View transport statistics and generate reports.
 
-<h3>Total Expenses</h3>
-
-<h2 id="expense">₹0</h2>
+</p>
 
 </div>
 
-<div class="card">
+<div>
 
-<h3>Total Trips</h3>
+<button
+class="btn btn-success"
+onclick="exportPDF()">
 
-<h2 id="trips">0</h2>
+<i class="fa-solid fa-file-pdf"></i>
 
-</div>
+Export PDF
 
-<div class="card">
+</button>
 
-<h3>Total Vehicles</h3>
+<button
+class="btn btn-primary"
+onclick="exportExcel()">
 
-<h2 id="vehicles">0</h2>
+<i class="fa-solid fa-file-excel"></i>
 
-</div>
-
-</div>
-
-<div class="chart-container">
-
-<canvas id="expenseChart"></canvas>
-
-</div>
-
-<div class="chart-container">
-
-<canvas id="vehicleChart"></canvas>
-
-</div>
-
-<button onclick="downloadCSV()">
-
-Download Report
+Export Excel
 
 </button>
 
 </div>
 
+</div>
+
+<!-- Filters -->
+
+<div class="table-header">
+
+<input
+type="date"
+id="fromDate">
+
+<input
+type="date"
+id="toDate">
+
+<button
+class="btn btn-primary"
+onclick="loadReports()">
+
+Generate Report
+
+</button>
+
+</div>
+
+<!-- Summary Cards -->
+
+<div class="cards">
+
+<div class="dashboard-card">
+
+<div class="card-content">
+
+<h4>Total Trips</h4>
+
+<h2 id="totalTrips">
+
+0
+
+</h2>
+
+</div>
+
+<div class="card-icon bg-blue">
+
+<i class="fa-solid fa-route"></i>
+
+</div>
+
+</div>
+
+<div class="dashboard-card">
+
+<div class="card-content">
+
+<h4>Total Fuel Cost</h4>
+
+<h2 id="fuelExpense">
+
+₹0
+
+</h2>
+
+</div>
+
+<div class="card-icon bg-red">
+
+<i class="fa-solid fa-gas-pump"></i>
+
+</div>
+
+</div>
+
+<div class="dashboard-card">
+
+<div class="card-content">
+
+<h4>Maintenance Cost</h4>
+
+<h2 id="maintenanceExpense">
+
+₹0
+
+</h2>
+
+</div>
+
+<div class="card-icon bg-orange">
+
+<i class="fa-solid fa-screwdriver-wrench"></i>
+
+</div>
+
+</div>
+
+<div class="dashboard-card">
+
+<div class="card-content">
+
+<h4>Revenue</h4>
+
+<h2 id="revenue">
+
+₹0
+
+</h2>
+
+</div>
+
+<div class="card-icon bg-green">
+
+<i class="fa-solid fa-indian-rupee-sign"></i>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Charts -->
+
+<div class="grid-2 mt-3">
+
+<div class="analytics-card">
+
+<h3>
+
+Monthly Trips
+
+</h3>
+
+<canvas id="tripChart"></canvas>
+
+</div>
+
+<div class="analytics-card">
+
+<h3>
+
+Expense Breakdown
+
+</h3>
+
+<canvas id="expenseChart"></canvas>
+
+</div>
+
+</div>
+    <!-- ==========================================
+         Report Table
+    =========================================== -->
+
+    <div class="table-container mt-3">
+
+        <div class="table-header">
+
+            <h2 class="table-title">
+
+                Report Details
+
+            </h2>
+
+        </div>
+
+        <table class="table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Date</th>
+
+                    <th>Vehicle</th>
+
+                    <th>Driver</th>
+
+                    <th>Trips</th>
+
+                    <th>Fuel Cost</th>
+
+                    <th>Maintenance</th>
+
+                    <th>Revenue</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="reportTable">
+
+                <!-- Data Loaded Using JavaScript -->
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    </div>
+
+</main>
+
+<!-- ==========================================
+     Loader
+========================================== -->
+
+<div class="loader-overlay" id="loader">
+
+    <div class="loader"></div>
+
+</div>
+
+<!-- ==========================================
+     Footer
+========================================== -->
+
+<footer
+style="
+margin-left:260px;
+padding:20px;
+background:white;
+border-top:1px solid #e5e7eb;
+text-align:center;
+color:#64748b;">
+
+    © 2026 TransitOps Smart Transport Operations Platform
+
+</footer>
+
+<!-- ==========================================
+     JavaScript Files
+========================================== -->
+
+<script src="js/components.js"></script>
+
 <script src="js/api.js"></script>
+
+<script src="js/utils.js"></script>
 
 <script src="js/reports.js"></script>
 

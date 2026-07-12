@@ -1,0 +1,249 @@
+/* ==========================================
+   Base Button
+========================================== */
+
+.btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    padding:12px 22px;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-size:15px;
+
+    font-weight:500;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    text-decoration:none;
+
+}
+
+/* ==========================================
+   Primary
+========================================== */
+
+.btn-primary{
+
+    background:var(--primary-color);
+
+    color:white;
+
+}
+
+.btn-primary:hover{
+
+    background:var(--primary-hover);
+
+}
+
+/* ==========================================
+   Success
+========================================== */
+
+.btn-success{
+
+    background:var(--success-color);
+
+    color:white;
+
+}
+
+.btn-success:hover{
+
+    opacity:.9;
+
+}
+
+/* ==========================================
+   Danger
+========================================== */
+
+.btn-danger{
+
+    background:var(--danger-color);
+
+    color:white;
+
+}
+
+.btn-danger:hover{
+
+    opacity:.9;
+
+}
+
+/* ==========================================
+   Warning
+========================================== */
+
+.btn-warning{
+
+    background:var(--warning-color);
+
+    color:white;
+
+}
+
+.btn-warning:hover{
+
+    opacity:.9;
+
+}
+
+/* ==========================================
+   Secondary
+========================================== */
+
+.btn-secondary{
+
+    background:#64748b;
+
+    color:white;
+
+}
+
+.btn-secondary:hover{
+
+    background:#475569;
+
+}
+
+/* ==========================================
+   Outline
+========================================== */
+
+.btn-outline{
+
+    background:white;
+
+    color:var(--primary-color);
+
+    border:2px solid var(--primary-color);
+
+}
+
+.btn-outline:hover{
+
+    background:var(--primary-color);
+
+    color:white;
+
+}
+
+/* ==========================================
+   Icon Button
+========================================== */
+
+.btn-icon{
+
+    width:40px;
+
+    height:40px;
+
+    padding:0;
+
+    border-radius:50%;
+
+}
+
+/* ==========================================
+   Small Button
+========================================== */
+
+.btn-sm{
+
+    padding:8px 15px;
+
+    font-size:13px;
+
+}
+
+/* ==========================================
+   Large Button
+========================================== */
+
+.btn-lg{
+
+    padding:15px 30px;
+
+    font-size:18px;
+
+}
+
+/* ==========================================
+   Full Width
+========================================== */
+
+.btn-block{
+
+    width:100%;
+
+}
+
+/* ==========================================
+   Disabled
+========================================== */
+
+.btn:disabled{
+
+    background:#cbd5e1;
+
+    cursor:not-allowed;
+
+}
+
+/* ==========================================
+   Floating Button
+========================================== */
+
+.fab{
+
+    position:fixed;
+
+    bottom:30px;
+
+    right:30px;
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+    background:var(--primary-color);
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:24px;
+
+    box-shadow:var(--shadow-lg);
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.fab:hover{
+
+    transform:scale(1.1);
+
+}

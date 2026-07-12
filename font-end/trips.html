@@ -1,86 +1,501 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <title>Trip Management</title>
-    <link rel="stylesheet" href="css/trips.css">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Trip Management | TransitOps</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/tables.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/loader.css">
+    <link rel="stylesheet" href="css/utilities.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages/trips.css">
+
 </head>
+
 <body>
+
+<div id="sidebar-container"></div>
+
+<div id="navbar-container"></div>
+
+<main class="main-content">
 
 <div class="container">
 
-    <h1>Trip Management</h1>
+<div class="flex-between mb-3">
 
-    <button onclick="openForm()">Create Trip</button>
+<div>
 
-    <div id="tripForm" class="form" style="display:none">
+<h1 class="page-heading">
 
-        <h2 id="formTitle">Create Trip</h2>
+Trip Management
 
-        <input
-            id="source"
-            placeholder="Source">
+</h1>
 
-        <input
-            id="destination"
-            placeholder="Destination">
+<p>
 
-        <select id="driver">
+Create and manage transport trips.
 
-        </select>
-
-        <select id="vehicle">
-
-        </select>
-
-        <select id="status">
-
-            <option>Pending</option>
-
-            <option>Running</option>
-
-            <option>Completed</option>
-
-        </select>
-
-        <button onclick="saveTrip()">
-            Save
-        </button>
-
-        <button onclick="closeForm()">
-            Cancel
-        </button>
-
-    </div>
-
-    <table>
-
-        <thead>
-
-        <tr>
-
-            <th>No.</th>
-            <th>Source</th>
-            <th>Destination</th>
-            <th>Driver</th>
-            <th>Vehicle</th>
-            <th>Status</th>
-            <th>Action</th>
-
-        </tr>
-
-        </thead>
-
-        <tbody id="tripTable">
-
-        </tbody>
-
-    </table>
+</p>
 
 </div>
 
-<script src="js/api.js"></script>
-<script src="js/trips.js"></script>
+<button
+class="btn btn-primary"
+onclick="openModal('tripModal')">
+
+<i class="fa-solid fa-plus"></i>
+
+Create Trip
+
+</button>
+
+</div>
+
+<div class="table-header">
+
+<div class="table-search">
+
+<input
+type="text"
+id="search"
+placeholder="Search Trip..."
+onkeyup="searchTrip()">
+
+<i class="fa-solid fa-search"></i>
+
+</div>
+
+<select
+id="filter"
+onchange="searchTrip()">
+
+<option value="">
+
+All Status
+
+</option>
+
+<option>
+
+Pending
+
+</option>
+
+<option>
+
+Running
+
+</option>
+
+<option>
+
+Completed
+
+</option>
+
+<option>
+
+Cancelled
+
+</option>
+
+</select>
+
+</div>
+
+<div class="table-container">
+
+<table class="table">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Driver</th>
+
+<th>Vehicle</th>
+
+<th>Route</th>
+
+<th>Start</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tripTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="pagination">
+
+<button>
+
+<i class="fa-solid fa-angle-left"></i>
+
+</button>
+
+<button class="active">
+
+1
+
+</button>
+
+<button>
+
+2
+
+</button>
+
+<button>
+
+3
+
+</button>
+
+<button>
+
+<i class="fa-solid fa-angle-right"></i>
+
+</button>
+
+</div>
+
+</div>
+
+</main>
+    <!-- ==========================================
+         Add / Edit Trip Modal
+    =========================================== -->
+
+    <div class="modal" id="tripModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2 id="tripFormTitle">
+
+                    Create Trip
+
+                </h2>
+
+                <span
+                    class="close-btn"
+                    onclick="closeModal()">
+
+                    &times;
+
+                </span>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form id="tripForm">
+
+                    <div class="form-grid">
+
+                        <!-- Driver -->
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Driver
+
+                            </label>
+
+                            <select id="driver">
+
+                                <option value="">
+
+                                    Select Driver
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Vehicle -->
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Vehicle
+
+                            </label>
+
+                            <select id="vehicle">
+
+                                <option value="">
+
+                                    Select Vehicle
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Source -->
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Source
+
+                            </label>
+
+                            <input
+                                type="text"
+                                id="source"
+                                placeholder="Starting Location">
+
+                        </div>
+
+                        <!-- Destination -->
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Destination
+
+                            </label>
+
+                            <input
+                                type="text"
+                                id="destination"
+                                placeholder="Destination">
+
+                        </div>
+
+                        <!-- Start Date -->
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Start Date
+
+                            </label>
+
+                            <input
+                                type="date"
+                                id="startDate">
+
+                        </div>
+
+                        <!-- End Date -->
+
+                        <div class="form-group">
+
+                            <label>
+
+                                End Date
+
+                            </label>
+
+                            <input
+                                type="date"
+                                id="endDate">
+
+                        </div>
+
+                        <!-- Distance -->
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Distance (KM)
+
+                            </label>
+
+                            <input
+                                type="number"
+                                id="distance"
+                                placeholder="Distance">
+
+                        </div>
+
+                        <!-- Status -->
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Trip Status
+
+                            </label>
+
+                            <select id="status">
+
+                                <option>
+
+                                    Pending
+
+                                </option>
+
+                                <option>
+
+                                    Running
+
+                                </option>
+
+                                <option>
+
+                                    Completed
+
+                                </option>
+
+                                <option>
+
+                                    Cancelled
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Description -->
+
+                        <div class="form-group full-width">
+
+                            <label>
+
+                                Description
+
+                            </label>
+
+                            <textarea
+                                id="description"
+                                rows="4"
+                                placeholder="Trip Description"></textarea>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-outline"
+                    onclick="closeModal()">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    class="btn btn-success"
+                    onclick="saveTrip()">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Trip
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         Loader
+    =========================================== -->
+
+    <div class="loader-overlay" id="loader">
+
+        <div class="loader"></div>
+
+    </div>
+
+    <!-- ==========================================
+         Footer
+    =========================================== -->
+
+    <footer
+        style="
+        margin-left:260px;
+        padding:20px;
+        background:white;
+        border-top:1px solid #e5e7eb;
+        text-align:center;
+        color:#64748b;">
+
+        © 2026 TransitOps Smart Transport Operations Platform
+
+    </footer>
+
+    <!-- ==========================================
+         JavaScript
+    =========================================== -->
+
+    <script src="js/components.js"></script>
+
+    <script src="js/api.js"></script>
+
+    <script src="js/utils.js"></script>
+
+    <script src="js/trips.js"></script>
 
 </body>
+
 </html>
