@@ -21,9 +21,16 @@ router.post('/', async (req, res) => {
 })
 router.get('/', async (req, res) => {
   try {
-    const trips = await Trip.find().populate('vehicle', 'vehicleName registrationNumber').populate('driver', 'driverName phone')
+    const filter = {}
+    if (req.query.status) filter.tripStatus = req.query.status
+
+    const trips = await Trip.find(filter)
+      .populate('vehicle', 'vehicleName registrationNumber')
+      .populate('driver', 'driverName phone')
     res.json(trips)
-  } catch (err) { res.status(500).json({ error: err.message }) }
+  } catch (err) {
+    res.status(500).json({ error: err.message })
+  }
 })
 router.get('/:id', async (req, res) => {
   try {
